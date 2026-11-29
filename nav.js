@@ -10,10 +10,11 @@
  /*xwtheme*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwtheme.js?v=2394f625';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwwhy*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwwhy.js?v=fbdf30fd';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /*xwvid*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwvid.js?v=4e6a9e7c';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+/*xwslim*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwslim.js?v=251991d8';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /*xwtabs*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwtabs.js?v=d51f0527';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /*xwbace*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwbace.js?v=2f79ebf0';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
-/*xwwine*/(function(){try{if(!/\/dutyliquorwiki\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwwine.js?v=fcc018ed';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
- /*xwlook*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwlook.js?v=51e0e6ea';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+/*xwwine*/(function(){try{if(!/\/dutyliquorwiki\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwwine.js?v=fca96d93';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+ /*xwlook*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwlook.js?v=7d66c889';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwmemo*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwmemo.js?v=e3e84090';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwbuzz*/(function(){try{window.__xwBuzzV='19dcef75';var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwbuzz.js?v=49427ea7';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwback*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwback.js?v=895ddcc2';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
@@ -23,12 +24,7 @@
   {g:'查商品', items:[
    {k:'wiki',  t:'酒類速讀檔案', s:N_W+' 支・話術／規格／圖片', ico:'wiki', u:'https://xsos32-design.github.io/dutyliquorwiki/'},
    {k:'choc',  t:'巧克力速讀檔案', s:N_C+' 項・10 大類・話術／商訓', ico:'choc', u:'https://xsos32-design.github.io/chocolatewiki/'},
-   {k:'shelf', t:'我的架上', s:'本月目標・獎勵・抽考', ico:'shelf', two:[['酒','shelf','https://xsos32-design.github.io/dutyliquorwiki/#shelf'],['巧克力','cshelf','https://xsos32-design.github.io/chocolatewiki/#shelf']]}
-  ]},
-  {g:'查詢工具', items:[
-   {k:'types', t:'酒類圖鑑', s:'16 種酒的歷史・優點・怎麼辨認・同類品牌對照', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/types.html'},
-   {k:'brands', t:'品牌故事', s:'157 個品牌・王牌卡・年表・同品牌比較', ico:'brand', u:'https://xsos32-design.github.io/dutyliquorwiki/brands.html'},
-   {k:'regions', t:'產區與桶型', s:'產區地圖・87 種桶型・雪莉／葡萄酒桶', ico:'map', u:'https://xsos32-design.github.io/dutyliquorwiki/regions.html'},
+   {k:'shelf', t:'我的架上', s:'本月目標・獎勵・抽考', ico:'shelf', two:[['酒','shelf','https://xsos32-design.github.io/dutyliquorwiki/#shelf'],['巧克力','cshelf','https://xsos32-design.github.io/chocolatewiki/#shelf']]},
    {k:'pick', t:'推薦挑選', s:'酒＝預算・口味・場合；巧克力＝送給誰', ico:'gift', two:[['酒','pick','https://xsos32-design.github.io/dutyliquorwiki/pick.html'],['巧克力','cpick','https://xsos32-design.github.io/chocolatewiki/pick.html']]}
   ]},
   {g:'本月活動', items:[
@@ -37,19 +33,23 @@
    {k:'card',  t:'折扣小卡', s:'現場快查・折扣一覽', ico:'card', two:[['酒','card','https://xsos32-design.github.io/promotion/card.html'],['巧克力','ccard','https://xsos32-design.github.io/chocolatepromo/card.html']]},
    {k:'owner', t:'負責人折扣圖', s:'巧克力・選負責人看本月折扣', ico:'layers', u:'https://xsos32-design.github.io/promotion/owner.html'},
    {k:'rwall', t:'銷售獎勵圖牆', s:'酒＋巧克力・獎金／贈酒／Push Money', ico:'shelf', u:'https://xsos32-design.github.io/dutyliquorwiki/rewards.html'},
-   {k:'buzz',  t:'近期話題商品', s:'代言・聯名・得獎・國內外一年內', ico:'buzz', u:'https://xsos32-design.github.io/dutyliquorwiki/buzz.html'}
+   {k:'buzz',  t:'近期話題商品', s:'代言・聯名・得獎・國內外兩年內', ico:'buzz', u:'https://xsos32-design.github.io/dutyliquorwiki/buzz.html'}
   ]},
   {g:'學習', items:[
-   {k:'kbw', t:'商訓知識庫', s:'新手地圖・桶型・產區・品牌講義', ico:'book', two:[['酒','kbw','https://xsos32-design.github.io/dutyliquorwiki/#kb'],['巧克力','kbc','https://xsos32-design.github.io/chocolatewiki/#kb']]},
-   {k:'why', t:'為什麼百科', s:'加烈酒・雪莉・泥煤・調溫…50 個為什麼', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/why.html'},
-   {k:'wkit', t:'葡萄酒・香檳速成', s:'三個問題推得準・預算・場景・話術', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/winekit.html'},
-   {k:'wines', t:'葡萄酒產區分類', s:'歐洲・美洲・澳紐・地圖與酒款小圖', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/wines.html'},
-   {k:'memo', t:'看圖記憶練習', s:'FAB・記憶口訣・同品牌對照・存記憶卡', ico:'memo', u:'https://xsos32-design.github.io/dutyliquorwiki/memo.html'},
-   {k:'video', t:'影片教室', s:'動畫圖解・開箱品飲・製程教學影片', ico:'memo', u:'https://xsos32-design.github.io/dutyliquorwiki/video.html'}
+   {k:'kbw', t:'新手地圖・商訓知識庫', s:'從零開始・桶型・產區・品牌講義', ico:'book', two:[['酒','kbw','https://xsos32-design.github.io/dutyliquorwiki/#kb'],['巧克力','kbc','https://xsos32-design.github.io/chocolatewiki/#kb']]},
+   {k:'video', t:'影片教室', s:'酒廠故事長片・一分鐘短片', ico:'memo', u:'https://xsos32-design.github.io/dutyliquorwiki/video.html'},
+   {k:'memo', t:'看圖記憶練習', s:'FAB・記憶口訣・同品牌對照・存記憶卡', ico:'memo', u:'https://xsos32-design.github.io/dutyliquorwiki/memo.html'}
   ]},
-  {g:'網站資訊', items:[
-   {k:'log', t:'更新日誌', s:'每次修改了什麼・最新在最上面', ico:'log', u:'https://xsos32-design.github.io/dutyliquorwiki/changelog.html'},
-   {k:'chk', t:'網站檢查', s:'手機打不開・一直轉圈・白畫面時用', ico:'log', u:'https://xsos32-design.github.io/dutyliquorwiki/check.html'}
+  {g:'查百科', items:[
+   {k:'types', t:'酒類圖鑑', s:'16 種酒的歷史・怎麼辨認・同類品牌對照', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/types.html'},
+   {k:'brands', t:'品牌故事', s:'156 個品牌・王牌卡・年表・同品牌比較', ico:'brand', u:'https://xsos32-design.github.io/dutyliquorwiki/brands.html'},
+   {k:'regions', t:'產區與桶型', s:'威士忌產區地圖・87 種桶型', ico:'map', u:'https://xsos32-design.github.io/dutyliquorwiki/regions.html'},
+   {k:'wkit', also:['wines'], t:'葡萄酒專區', s:'速成話術・產區地圖・講義章節', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/winekit.html'},
+   {k:'why', t:'為什麼百科', s:'加烈酒・雪莉・泥煤・調溫…50 個為什麼', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/why.html'}
+  ]},
+  {g:'網站資訊', small:1, items:[
+   {k:'log', t:'更新日誌', u:'https://xsos32-design.github.io/dutyliquorwiki/changelog.html'},
+   {k:'chk', t:'網站檢查（打不開時用）', u:'https://xsos32-design.github.io/dutyliquorwiki/check.html'}
   ]}
  ];
  var OWNER='小韋';
@@ -146,7 +146,7 @@
  +'#xws .xwtg{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;margin-right:6px;vertical-align:1px;font-style:normal}'
  +'#xws .xwtg.w{background:rgba(201,164,92,.2);color:#E8CD8A;border:1px solid rgba(201,164,92,.5)}'
  +'#xws .xwtg.c{background:rgba(233,180,138,.14);color:#E9B48A;border:1px solid rgba(233,180,138,.45)}'
- +'#xws .xwpm{color:#7FD1B5!important;font-weight:700}'+'/*r261rowc*/#xwmenu .xwm2{cursor:pointer;-webkit-tap-highlight-color:transparent}#xwmenu .xwm2:hover,#xwmenu .xwm2:active{background:rgba(201,164,92,.16)}#xwmenu .xwm2:active b{color:#F2D89A}'+'/*r259m*/#xwmenu .xwm2{display:flex;gap:10px;align-items:center;padding:7px 8px 7px 10px;border-radius:10px;color:#EDE6D6}#xwmenu .xwm2.on{background:rgba(201,164,92,.10)}#xwmenu .xwm2>span:not(.xwm2b){flex:1;min-width:0}#xwmenu .xwm2 b{display:block;font-size:13.5px;font-weight:600}#xwmenu .xwm2 small{display:block;font-size:11px;opacity:.65;margin-top:1px}#xwmenu .xwm2b{display:flex;gap:6px;flex:none}#xwmenu .xwmi.xwmi2{display:inline-flex;padding:7px 11px;border:1px solid rgba(201,164,92,.45);border-radius:999px;font-size:13px;font-weight:700;color:#E8CD8A;white-space:nowrap}#xwmenu .xwmi.xwmi2.on{background:#C9A45C;color:#17120B;border-color:#C9A45C}'+'#xws .xwr .xwone{color:#D9CBAE;font-size:12.5px;line-height:1.45;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
+ +'#xws .xwpm{color:#7FD1B5!important;font-weight:700}'+'/*r261rowc*/#xwmenu .xwm2{cursor:pointer;-webkit-tap-highlight-color:transparent}#xwmenu .xwm2:hover,#xwmenu .xwm2:active{background:rgba(201,164,92,.16)}#xwmenu .xwm2:active b{color:#F2D89A}'+'/*r348m*/#xwmenu .xwmft{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:10px 8px 4px;margin-top:8px;border-top:1px solid rgba(201,164,92,.22)}#xwmenu .xwmft a.xwmi{display:inline;padding:4px 2px;font-size:12px;color:#A89F8C;text-decoration:underline;background:none}#xwmenu .xwmft a.xwmi.on{color:#E8CD8A}'+'/*r259m*/#xwmenu .xwm2{display:flex;gap:10px;align-items:center;padding:7px 8px 7px 10px;border-radius:10px;color:#EDE6D6}#xwmenu .xwm2.on{background:rgba(201,164,92,.10)}#xwmenu .xwm2>span:not(.xwm2b){flex:1;min-width:0}#xwmenu .xwm2 b{display:block;font-size:13.5px;font-weight:600}#xwmenu .xwm2 small{display:block;font-size:11px;opacity:.65;margin-top:1px}#xwmenu .xwm2b{display:flex;gap:6px;flex:none}#xwmenu .xwmi.xwmi2{display:inline-flex;padding:7px 11px;border:1px solid rgba(201,164,92,.45);border-radius:999px;font-size:13px;font-weight:700;color:#E8CD8A;white-space:nowrap}#xwmenu .xwmi.xwmi2.on{background:#C9A45C;color:#17120B;border-color:#C9A45C}'+'#xws .xwr .xwone{color:#D9CBAE;font-size:12.5px;line-height:1.45;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
  +'#xws .xwmd{color:#CFC4AE!important}'
  +'#xws .xwseg{flex-wrap:wrap}#xws .xwseg em{font-style:normal;opacity:.7;font-size:11.5px;margin-left:2px}'
  +'#xws .xwtg.a{background:rgba(127,209,181,.14);color:#7FD1B5;border:1px solid rgba(127,209,181,.45)}'
@@ -226,7 +226,7 @@
   /* 同一站的子頁（品牌、產區、選酒…）：上方名稱用頁名，選單仍標示所屬的站 */
   var SUBN=(function(p){ p=p.toLowerCase();
    if(/brands\.html$/.test(p)) return '品牌故事'; if(/regions\.html$/.test(p)) return '產區與桶型';
-   if(/wines\.html$/.test(p)) return '葡萄酒產區'; if(/video\.html$/.test(p)) return '影片教室'; if(/why\.html$/.test(p)) return '為什麼百科'; if(/winekit\.html$/.test(p)) return '葡萄酒速成'; if(/types\.html$/.test(p)) return '酒類圖鑑'; if(/dutyliquorwiki\/pick\.html$/.test(p)) return '選酒推薦';
+   if(/wines\.html$/.test(p)) return '葡萄酒產區'; if(/video\.html$/.test(p)) return '影片教室'; if(/why\.html$/.test(p)) return '為什麼百科'; if(/winekit\.html$/.test(p)) return '葡萄酒專區'; if(/types\.html$/.test(p)) return '酒類圖鑑'; if(/dutyliquorwiki\/pick\.html$/.test(p)) return '選酒推薦';
    if(/chocolatewiki\/pick\.html$/.test(p)) return '送禮推薦';
    if(/promotion\/oct\.html$/.test(p)) return '酒類 10 月比較卡'; if(/promotion\/card_oct\.html$/.test(p)) return '酒類 10 月折扣卡'; if(/chocolatepromo\/card_oct\.html$/.test(p)) return '巧克力 10 月折扣卡'; if(/chocolatepromo\/oct\.html$/.test(p)) return '巧克力 10 月比較卡';
    return ''; })(location.pathname);
@@ -248,7 +248,7 @@
   bar.addEventListener('click',function(e){
    var b=e.target.closest?e.target.closest('button.xwdd'):null; if(!b)return;
    e.preventDefault(); if(openB===b){closeM();return;}
-   var V=view(); mn.innerHTML=GROUPS.map(function(G){return '<div class="xwmg">'+G.g+'</div>'+G.items.map(function(s){if(s.two){var on2=s.two.some(function(x){return x[1]===V;});return '<div class="xwm2'+(on2?' on':'')+'">'+ic(s.ico)+'<span><b>'+s.t+'</b><small>'+s.s+'</small></span><span class="xwm2b">'+s.two.map(function(x){return '<a class="xwmi xwmi2'+(x[1]===V?' on':'')+'" href="'+x[2]+'"'+(x[1]===V?' aria-current="page"':'')+'>'+x[0]+'</a>';}).join('')+'</span></div>';}return '<a class="xwmi'+(s.k===V?' on':'')+'" href="'+s.u+'"'+(s.k===V?' aria-current="page"':'')+'>'+ic(s.ico)+'<span><b>'+s.t+'</b><small>'+s.s+'</small></span></a>';}).join('');}).join('');
+   var V=view(); GROUPS.forEach(function(G){G.items.forEach(function(s){if(s.also&&s.also.indexOf(V)>=0)V=s.k;});}); mn.innerHTML=GROUPS.map(function(G){if(G.small)return '<div class="xwmft">'+G.items.map(function(s){return '<a class="xwmi'+(s.k===V?' on':'')+'" href="'+s.u+'">'+s.t+'</a>';}).join('')+'</div>';return '<div class="xwmg">'+G.g+'</div>'+G.items.map(function(s){if(s.two){var on2=s.two.some(function(x){return x[1]===V;});return '<div class="xwm2'+(on2?' on':'')+'">'+ic(s.ico)+'<span><b>'+s.t+'</b><small>'+s.s+'</small></span><span class="xwm2b">'+s.two.map(function(x){return '<a class="xwmi xwmi2'+(x[1]===V?' on':'')+'" href="'+x[2]+'"'+(x[1]===V?' aria-current="page"':'')+'>'+x[0]+'</a>';}).join('')+'</span></div>';}return '<a class="xwmi'+(s.k===V?' on':'')+'" href="'+s.u+'"'+(s.k===V?' aria-current="page"':'')+'>'+ic(s.ico)+'<span><b>'+s.t+'</b><small>'+s.s+'</small></span></a>';}).join('');}).join('');
    var r=b.getBoundingClientRect(); mn.hidden=false;
    mn.style.maxHeight=Math.max(200,window.innerHeight-r.bottom-14)+'px';
    var w=mn.offsetWidth; mn.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px'; mn.style.top=(r.bottom+6)+'px';

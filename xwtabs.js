@@ -22,6 +22,7 @@
  '.xtsum b{font-weight:700;color:#F5E3B5}'+
  '.xtsumgo{margin-left:auto;font:inherit;font-size:13px;color:#C9A45C;background:none;border:0;border-bottom:1px dashed rgba(201,164,92,.6);padding:2px 0;cursor:pointer}'+
  'html[data-xwmode=light] .xtsum{color:#2B2418}html[data-xwmode=light] .xtsum b{color:#5C4210}'+
+ '.chead .meta>.xtpt{order:2}.xtpt{margin:2px 0 10px;border:1px solid rgba(201,164,92,.35);border-radius:12px;overflow:hidden;background:rgba(201,164,92,.05)}.xtptr{display:flex;gap:10px;padding:8px 12px;border-top:1px solid rgba(201,164,92,.18);font-size:14.5px;line-height:1.5;color:#D9CFBC}.xtptr:first-child{border-top:0}.xtptk{flex:none;width:5.2em;font-size:13px;font-weight:700;color:#C9A45C;padding-top:1px}.xtptv{flex:1;min-width:0}.xtptv b{color:#F5E3B5;font-size:15.5px}.xtptv small{margin-left:6px;font-size:12px;color:#9C927E}.xtptv s{margin-left:8px;font-size:13px;color:#9C927E}.xtptn{color:#9C927E;font-size:13px}.xtptd .xtptv b{font-size:18px}.xtpc{display:block;font-size:13px;font-weight:700}.xtpc.lo{color:#8FD19E}.xtpc.hi{color:#F0B47A}.xtpt .xtptgo{display:block;width:100%;text-align:right;padding:7px 12px;border-top:1px solid rgba(201,164,92,.18)}.pricebar.xtpthide .pill.web,.pricebar.xtpthide .pill.price,.pricebar.xtpthide .pill.was{display:none!important}html[data-xwmode=light] .xtpt{background:#FFF9EC;border-color:#D9C08A}html[data-xwmode=light] .xtptr{color:#3A3022;border-color:#E6D5AE}html[data-xwmode=light] .xtptk{color:#8A6420}html[data-xwmode=light] .xtptv b{color:#5C4210}html[data-xwmode=light] .xtpc.lo{color:#1F7A35}html[data-xwmode=light] .xtpc.hi{color:#A4520F}html[data-xwmode=light] .xtptv small,html[data-xwmode=light] .xtptv s,html[data-xwmode=light] .xtptn{color:#7A6E5A}'+
  '.chead .meta>.xtwp{order:2}.xtwp{display:flex;flex-wrap:wrap;align-items:center;gap:4px 2px;margin:0 0 6px;font-size:14px;line-height:1.5;color:#D9CFBC}.xtwp i{font-style:normal;color:#8F8571;margin:0 4px}.xtwp b{color:#F5E3B5}.xtwpk{font-size:12px;color:#17120B;background:#C9A45C;border-radius:5px;padding:1px 6px;margin-right:6px;font-weight:700}.xtwpc{margin-left:8px;font-size:13px;font-weight:700}.xtwpc.lo{color:#8FD19E}.xtwpc.hi{color:#F0B47A}.xtwpno{color:#A89D86;font-size:13px}.xtwpno .xtwpk{background:#5A4E38;color:#E9DBB4}'+
  'html[data-xwmode=light] .xtwp{color:#3A3022}html[data-xwmode=light] .xtwp b{color:#5C4210}html[data-xwmode=light] .xtwpc.lo{color:#1F7A35}html[data-xwmode=light] .xtwpc.hi{color:#A4520F}html[data-xwmode=light] .xtwpno{color:#6B5E45}html[data-xwmode=light] .xtwpno .xtwpk{background:#E6D8B8;color:#4A3A1E}'+
  '.xtspec .xtmeta{display:block!important;padding:0!important;margin:0!important}'+
@@ -128,7 +129,7 @@
  function shortv(v){v=(v||'').replace(/\s+/g,' ').trim();var m=v.split(/[（(，,；;]/)[0].trim()||v;return m.length>18?m.slice(0,18)+'…':m;}
 
  /* r313 網路參考價（台灣 FindPrice、日本樂天）：商品名下一行，明細在「喝起來」的規格與備註 */
- var WPP=null;function wpGet(){if(!WPP){var b=(document.querySelector('script[src*="xwtabs.js"]')||{}).src||'https://xsos32-design.github.io/dutyliquorwiki/xwtabs.js';b=b.replace(/xwtabs\.js.*$/,'');WPP=fetch(b+'webprice.json?v=37ad2cba').then(function(r){return r.json();}).catch(function(){return null;});}return WPP;}
+ var WPP=null;function wpGet(){if(!WPP){var b=(document.querySelector('script[src*="xwtabs.js"]')||{}).src||'https://xsos32-design.github.io/dutyliquorwiki/xwtabs.js';b=b.replace(/xwtabs\.js.*$/,'');WPP=fetch(b+'webprice.json?v=592e2696').then(function(r){return r.json();}).catch(function(){return null;});}return WPP;}
  function ntd(x){return 'NT$'+Math.round(x).toLocaleString('en-US');}
  function wpLine(card,meta,sum){wpGet().then(function(J){if(!J||!J.m)return;var d=J.m[card.id];if(!d)return;var el=document.createElement('div');el.className='xtwp';el.setAttribute('data-xwns','1');var a=[];
   if(d.no){el.className='xtwp xtwpno';el.innerHTML='<span class="xtwpk">網路參考價</span>網路查無同款<i>・</i>'+d.no+(d.ov?'<i>・</i>其他年份 '+d.ov[0]+' 日本樂天 約 <b>'+ntd(d.ov[1])+'</b><button type="button" class="xtsumgo">明細 ›</button>':'');var bb=el.querySelector('button');if(bb)bb.addEventListener('click',function(){show(card,'taste',true);});meta.insertBefore(el,sum.nextSibling);return;}
@@ -140,6 +141,30 @@
   h+='<button type="button" class="xtsumgo">明細 ›</button>';el.innerHTML=h;
   el.querySelector('button').addEventListener('click',function(){show(card,'taste',true);});
   meta.insertBefore(el,sum.nextSibling);});}
+ /* r350 價格統一表格：免稅價格／網路價格（只放台灣，r351 使用者「只要台灣價格就好」）；酒與巧克力同一格式；巧克力網路價還沒查 */
+ function wpTable(card,meta,sum){var pb=meta.querySelector(':scope>.pricebar');
+  var box=document.createElement('div');box.className='xtpt';box.setAttribute('data-xwns','1');
+  function duty(){if(!pb)return '以現場標價為準';var w=pb.querySelector('.pill.web,.pill.price'),was=pb.querySelector('.pill.was');
+   var t=w?w.textContent.replace(/^售價\s*/,'').trim():'以現場標價為準';var mm=t.match(/(特價\s*)?NT\$\s*[\d,]+/);var nt2=(t.match(/（([^）]*)）/)||[])[1];var h=mm?'<b>'+esc(mm[0])+'</b>'+(nt2?'<small>'+esc(nt2)+'</small>':''):esc(t);
+   if(was)h+='<s>'+esc(was.textContent.trim())+'</s>';return h;}
+  function row(k,v,cls){return '<div class="xtptr'+(cls?' '+cls:'')+'"><span class="xtptk">'+k+'</span><span class="xtptv">'+v+'</span></div>';}
+  function draw(d){var web,fo,cmp='',nq='<span class="xtptn">還沒查</span>';
+   if(!W||!d){web=nq;fo=nq;}
+   else{
+    if(d.tw)web='<b>'+(d.tw[0]===d.tw[1]?ntd(d.tw[0]):ntd(d.tw[0])+'～'+ntd(d.tw[1]))+'</b>'+(d.tw[2]>1?'<small>'+d.tw[2]+' 筆</small>':'')+(d.tw[3]?'<small>其他容量換算</small>':'');
+    else web='<span class="xtptn">查無同款'+(d.no?'：'+esc(d.no):'')+'</span>';
+    var a=[];if(d.jp)a.push('日本樂天 約 <b>'+ntd(d.jp)+'</b>'+(d.jy?'<small>¥'+Number(d.jy).toLocaleString('en-US')+'</small>':''));
+    if(d.fo)a.push((d.fo[2]?esc(d.fo[2])+' ':'國外網路 ')+'約 <b>'+ntd(d.fo[0])+'</b>'+(d.fo[3]?'<small>'+esc(d.fo[3])+'</small>':''));
+    if(!a.length&&d.ov)a.push('<span class="xtptn">同年份查無；'+esc(d.ov[0])+' 年份日本樂天 約 '+ntd(d.ov[1])+'</span>');
+    fo=a.length?a.join('<br>'):'<span class="xtptn">查無同款</span>';
+    if(d.pv&&d.tw){var ref=d.tw[0];if(ref){var df=d.pv-ref,pc=Math.round(Math.abs(df)/ref*100);var wh='台灣';
+     cmp='<span class="xtpc '+(df<=0?'lo':'hi')+'">本店'+(Math.abs(df)<1?'和'+wh+'網路最低價一樣':'比'+wh+'網路最低'+(df<0?'便宜 ':'貴 ')+ntd(Math.abs(df))+'（'+pc+'%）')+'</span>';}}}
+   var h=row('免稅價格',duty()+cmp,'xtptd')+row('台灣網路價',web)+(W&&d?'<button type="button" class="xtsumgo xtptgo">價格明細與來源 ›</button>':'');
+   if(box.__h===h)return;box.__h=h;box.innerHTML=h;
+   var bb=box.querySelector('.xtptgo');if(bb)bb.addEventListener('click',function(){show(card,'taste',true);});}
+  draw(null);meta.insertBefore(box,sum.nextSibling);if(pb)pb.classList.add('xtpthide');
+  if(pb){var pp=0;new MutationObserver(function(){if(pp)return;pp=1;setTimeout(function(){pp=0;draw(box.__d||null);},150);}).observe(pb,{childList:true,subtree:true,characterData:true});}
+  if(W)wpGet().then(function(J){var d=J&&J.m?J.m[card.id]:null;box.__d=d;draw(d);});}
  function specMove(card,body){if(card.__xtsp)return;var meta=card.querySelector(':scope>.chead .meta');if(!meta)return;var sp=meta.querySelector(':scope>.specs');if(!sp)return;card.__xtsp=1;
   var sum=document.createElement('div');sum.className='xtsum';sum.setAttribute('data-xwns','1');
   function fill(){var kv={};[].forEach.call(sp.querySelectorAll('.spec'),function(x){var k=x.querySelector('.k'),v=x.querySelector('.v');if(!k||!v)return;var c=v.cloneNode(true);[].forEach.call(c.querySelectorAll('a,button'),function(a){a.remove();});kv[(k.textContent||'').replace(/\s+/g,'')]=shortv(c.textContent);});
@@ -148,7 +173,7 @@
    if(sum.__h!==h){sum.__h=h;sum.innerHTML=h;sum.querySelector('button').addEventListener('click',function(){show(card,'taste',true);});}}
   fill();var fp=0;new MutationObserver(function(){if(fp)return;fp=1;setTimeout(function(){fp=0;fill();},120);}).observe(sp,{childList:true,subtree:true,characterData:true});
   meta.insertBefore(sum,sp);
-  if(W)try{wpLine(card,meta,sum);}catch(e){}
+  try{wpTable(card,meta,sum);}catch(e){}
   var box=document.createElement('div');box.className='sec xtspec';
   box.innerHTML='<h3>'+(W?'規格與風味輪':'規格')+'</h3>';var wrap=document.createElement('div');wrap.className='meta xtmeta';box.appendChild(wrap);
   var more=meta.querySelector(':scope>.r21more'),tb=meta.querySelector(':scope>.tastebar');

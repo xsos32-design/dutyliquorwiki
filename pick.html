@@ -130,7 +130,7 @@ html.noir:not(#_a):not(#_b) li.galrow .line>.r15th.none+span{grid-area:nm!import
 <script>
 (function(){
 var P=JSON.parse(document.getElementById('PICK').textContent),R=P.rows;
-var ENDED=(function(){var e=new Date(2026,11,9),n=new Date();try{var q=/[?&]now=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);if(q)n=new Date(+q[1],+q[2]-1,+q[3],12)}catch(x){}return n>=e})();
+var ENDED=(function(){var e=new Date(2027,0,1),n=new Date();try{var q=/[?&]now=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);if(q)n=new Date(+q[1],+q[2]-1,+q[3],12)}catch(x){}return n>=e})();
 if(ENDED){R.forEach(function(r){r.m='';if(r.q)r.q=r.q.replace(/[；，]本檔有折扣(，是系列裡現在最划算的)?/g,'').replace(/這個月單瓶就打 85 折。/g,'')});var _po=document.querySelector('#sort option[value=promo]');if(_po)_po.remove();}
 var CATS=['全部','威士忌','白蘭地','葡萄酒','香檳氣泡','清酒梅酒','高粱白酒','調酒利口酒'];
 var BUD=[['不限',0,1e12],['1,000 以下',1,1000],['1,000–3,000',1000,3000],['3,000–6,000',3000,6000],['6,000–15,000',6000,15000],['15,000 以上',15000,1e12]];
@@ -181,7 +181,7 @@ body.r20ended.r20promo .wrap>*:not(#r20exp){opacity:.45;filter:grayscale(.6)}
 @media print{#r20exp{display:none!important}}
 </style><script id="r20-exp-js">(function(){
 'use strict';
-var END=new Date(2026,11,9,0,0,0); /* 11 月酒類活動辦法延長到 12/8：2026/12/09 00:00 起視為結束 */
+var END=new Date(2027,0,1,0,0,0); /* 12 月酒類活動辦法（12/09 起）：2027/01/01 00:00 起視為結束 */
 var now=new Date();
 try{var m=/[?&]now=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);if(m)now=new Date(+m[1],+m[2]-1,+m[3],12);}catch(e){}
 if(now<END)return;
@@ -189,12 +189,12 @@ var b=document.body;b.classList.add('r20ended');
 var promo=/活動速查|促銷|折扣/.test(document.title)&&!/速讀檔案/.test(document.title);
 if(promo)b.classList.add('r20promo');
 var d=document.createElement('div');d.id='r20exp';d.setAttribute('role','status');
-d.innerHTML=promo?'<b>11 月活動已於 11/30 結束。</b>以下是 11 月的內容，僅供參考，不要再對客人報這些折扣；12 月活動辦法更新後會換上新內容。實際折抵以 POS 為準。'
- :'<b>11 月酒類活動辦法（延長到 12/8）已結束，</b>商品卡上的折扣標示已先收起；12 月活動辦法更新後會再補上。實際折抵以 POS 為準。';
+d.innerHTML=promo?'<b>12 月酒類折扣（12/9–12/31）已結束。</b>1 月折扣辦法還沒更新，「折扣」頁是舊內容，僅供參考，不要對客人報。實際折抵以 POS 為準。'
+ :'<b>12 月酒類活動辦法已於 12/31 結束，</b>商品卡上的折扣標示已先收起；1 月活動辦法更新後會再補上。實際折抵以 POS 為準。';
 var host=document.querySelector('.wrap')||document.getElementById('main')||b;
 if(promo&&host.parentNode)host.insertBefore(d,host.firstChild);
 else{var main=document.getElementById('main');if(main)main.insertBefore(d,main.firstChild);else b.insertBefore(d,b.firstChild);}
-function relabel(){[].forEach.call(document.querySelectorAll('#r16home .promo b,#r20home .promo b'),function(x){if(!/已結束/.test(x.textContent))x.textContent=x.textContent.replace(/本月/,'11 月')+'（已結束）';});}
+function relabel(){[].forEach.call(document.querySelectorAll('#r16home .promo b,#r20home .promo b'),function(x){if(!/已結束/.test(x.textContent))x.textContent=x.textContent.replace(/本月/,'12 月')+'（已結束）';});}
 function place(){var h=document.getElementById('r16home')||document.getElementById('r20home');if(h&&!promo&&h.nextSibling!==d)h.parentNode.insertBefore(d,h.nextSibling);}
 relabel();place();setTimeout(function(){relabel();place();},900);
 })();

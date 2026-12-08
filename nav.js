@@ -19,7 +19,7 @@
  /*xwbuzz*/(function(){try{window.__xwBuzzV='d5fa6ad5';var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwbuzz.js?v=49427ea7';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwback*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwback.js?v=895ddcc2';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 
- var N_W=846, N_C=230;   /* 商品數：build_search.py 每次重建搜尋資料時自動改寫 */
+ var N_W=848, N_C=230;   /* 商品數：build_search.py 每次重建搜尋資料時自動改寫 */
  var GROUPS=[
   {g:'查商品', items:[
    {k:'wiki',  t:'酒類速讀檔案', s:N_W+' 支・話術／規格／圖片', ico:'wiki', u:'https://xsos32-design.github.io/dutyliquorwiki/'},

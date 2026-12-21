@@ -42,6 +42,7 @@
   ]},
   {g:'查百科', items:[
    {k:'types', t:'酒類圖鑑', s:'16 種酒的歷史・怎麼辨認・同類品牌對照', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/types.html'},
+   {k:'cmp', t:'比較百科', s:'同類・同品牌・專題：差在哪、怎麼選', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/compare.html'},
    {k:'brands', t:'品牌故事', s:'156 個品牌・王牌卡・年表・同品牌比較', ico:'brand', u:'https://xsos32-design.github.io/dutyliquorwiki/brands.html'},
    {k:'regions', t:'產區與桶型', s:'威士忌產區地圖・87 種桶型', ico:'map', u:'https://xsos32-design.github.io/dutyliquorwiki/regions.html'},
    {k:'wkit', also:['wines'], t:'葡萄酒專區', s:'速成話術・產區地圖・講義章節', ico:'book', u:'https://xsos32-design.github.io/dutyliquorwiki/winekit.html'},

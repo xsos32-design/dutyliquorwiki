@@ -1,10 +1,11 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>近期話題商品｜小韋 免稅賣場工具組</title><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0B0A09">
+<title>近期話題商品｜小韋 免稅賣場工具組</title>
+<meta name="description" content="本店商品品牌兩年內的代言、聯名、得獎、排名評比與限量新品，以及架上的生肖、聯名、紀念、免稅限定款；每則都有怎麼帶到本店推薦。個人整理學習筆記。"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0B0A09">
 <style>
 :root{--bg:#0B0A09;--card:#17140F;--card2:#120F0C;--line:rgba(201,164,92,.22);--line2:rgba(201,164,92,.4);--gold:#C9A45C;--gold2:#E8CD8A;--ink:#F2EBDD;--dim:#BDB6A9;--dim2:#8F887B;--or:#E88C3C;--or2:#F2A65A}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Microsoft JhengHei','微軟正黑體',system-ui,-apple-system,'PingFang TC','Noto Sans TC',sans-serif}
 a{color:inherit;text-decoration:none}
-header{padding:26px 16px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#14110D,#0B0A09)}
+header{padding:26px 16px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(11,10,9,.97),rgba(11,10,9,.86) 55%,rgba(11,10,9,.35)),#0B0A09 url(img/hero/buzz.webp) right center/auto 100% no-repeat}
 header>*,main{max-width:1100px;margin-left:auto;margin-right:auto}
 .eye{display:block;font-size:12px;letter-spacing:.32em;color:var(--or2)}
 h1{margin:4px 0 0;font:600 26px/1.3 'Noto Serif TC',serif;letter-spacing:.06em}
@@ -53,6 +54,7 @@ main{padding:8px 12px 90px}
 .empty{padding:30px 6px;color:var(--dim2)}
 .row>.row{flex:1;min-width:0}
 @media(max-width:400px){.grid{grid-template-columns:1fr}}
+.morebz{display:block;width:100%;margin:18px 0 6px;min-height:48px;border:1px solid var(--line2);border-radius:12px;background:rgba(201,164,92,.1);color:var(--gold2);font:700 15px/1.2 inherit;cursor:pointer}
 </style></head><body>
 <header><span class="eye">BUZZ・TRENDING</span><h1>近期話題商品</h1>
 <p>本店商品品牌兩年內的代言、聯名、得獎、排名評比、限量新品（國內＋國外，含 YouTuber）；「本店限定版」是架上的生肖、聯名、紀念、免稅限定款。每則都有有名在哪、怎麼帶到本店推薦。點商品圖直接開商品卡；客人問「那個廣告／新聞的酒」時先看這裡。每月 1 號更新，超過兩年的話題自動拿掉。目前話題 531 則（國外 343 則）＋本店限定版 148 款，資料日期 2026-12-15。</p></header>
@@ -89,21 +91,24 @@ function tile(x,open){
   '<div class="lbl">本店相關商品 '+ps.length+' 支・點圖開商品卡</div><div class="ps">'+h+'</div>'+
   (x.u?'<a class="src" href="'+E(x.u)+'" target="_blank" rel="noopener">來源：'+E(x.src||'新聞')+' ›</a>':(x.shelf?'<a class="src" href="'+href(x.ids[0])+'">看商品卡 ›</a>':''))+'</div></article>';
 }
-var OPEN={};
+var OPEN={},NS=30,HID=location.hash?decodeURIComponent(location.hash.slice(1)):'';
 function draw(){
  var KS=kinds();if(KS.indexOf(st.k)<0)st.k='全部';btns('fr',['全部話題','國內','國外','本店限定版'],'r');btns('fs',['全部','酒類','巧克力'],'s');btns('fk',KS,'k');
  var q=st.q.trim().toLowerCase();
  var L=I.filter(function(x){if(st.r==='本店限定版'){if(!x.shelf)return false;}else{if(x.shelf)return false;if(st.r!=='全部話題'&&(x.region||'國內')!==st.r)return false;}var s=site(x);if(st.s==='酒類'&&s==='c')return false;if(st.s==='巧克力'&&s==='w')return false;if(st.k!=='全部'&&x.k!==st.k)return false;
   if(q){var t=[x.t,x.body,x.who,x.note,x.src,x.k].concat(x.ids.map(function(i){return D.P[i]?D.P[i][0]:'';})).join(' ');if(t.toLowerCase().indexOf(q)<0&&!(window.XS&&XS.match&&XS.match(q,t)))return false;}return true;});
  L.sort(function(a,b){return (a.d||'')<(b.d||'')?1:(a.d||'')>(b.d||'')?-1:0;});
- document.getElementById('out').innerHTML=L.length?'<div class="grid">'+L.map(function(x){return tile(x,OPEN[x.id]);}).join('')+'</div>':'<p class="empty">找不到符合的話題。</p>';
+ if(HID){for(var hi=0;hi<L.length;hi++)if('bz-'+L[hi].id===HID){if(hi>=NS)NS=hi+1;break;}HID='';}
+ var rest=L.length-NS;
+ document.getElementById('out').innerHTML=L.length?'<div class="grid">'+L.slice(0,NS).map(function(x){return tile(x,OPEN[x.id]);}).join('')+'</div>'+(rest>0?'<button type="button" class="morebz" id="morebz">再看 '+Math.min(30,rest)+' 則（還有 '+rest+' 則）</button>':''):'<p class="empty">找不到符合的話題。</p>';
  document.getElementById('cnt').textContent=st.r==='本店限定版'?'顯示 '+L.length+' 款本店限定版（生肖、聯名、紀念、免稅限定）':'顯示 '+L.length+' 則（國內 '+L.filter(function(x){return (x.region||'國內')==='國內';}).length+'・國外 '+L.filter(function(x){return x.region==='國外';}).length+'）';
  try{localStorage.setItem('xw_bzui',JSON.stringify({r:st.r,s:st.s,k:st.k}));}catch(e){}
 }
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.row button');if(b){st[b.dataset.k]=b.dataset.v;draw();return;}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.row button');if(b){st[b.dataset.k]=b.dataset.v;NS=30;draw();return;}
+ if(e.target.id==='morebz'){NS+=30;draw();return;}
  var m=e.target.closest&&e.target.closest('.more');if(m){OPEN[m.dataset.open]=1;draw();}});
-var qi=document.getElementById('q'),tm;qi.addEventListener('input',function(e){if(e.isComposing)return;clearTimeout(tm);tm=setTimeout(function(){st.q=qi.value;draw();},120);});
-qi.addEventListener('compositionend',function(){st.q=qi.value;draw();});
+var qi=document.getElementById('q'),tm;qi.addEventListener('input',function(e){if(e.isComposing)return;clearTimeout(tm);tm=setTimeout(function(){st.q=qi.value;NS=30;draw();},120);});
+qi.addEventListener('compositionend',function(){st.q=qi.value;NS=30;draw();});
 if(['全部話題','國內','國外','本店限定版'].indexOf(st.r)<0)st.r='全部話題';
 draw();
 if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)setTimeout(function(){t.scrollIntoView({block:'start'});},60);}

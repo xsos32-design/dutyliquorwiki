@@ -1,10 +1,11 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>銷售獎勵圖牆｜小韋 免稅賣場工具組</title><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0B0A09">
+<title>銷售獎勵圖牆｜小韋 免稅賣場工具組</title>
+<meta name="description" content="酒類與巧克力當月銷售獎勵的圖牆：現金獎金、贈酒、滿額獎勵金和折扣一起看。個人整理學習筆記。"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0B0A09">
 <style>
 :root{--bg:#0B0A09;--card:#17140F;--card2:#120F0C;--line:rgba(201,164,92,.22);--line2:rgba(201,164,92,.4);--gold:#C9A45C;--gold2:#E8CD8A;--ink:#F2EBDD;--dim:#BDB6A9;--dim2:#8F887B;--new:#E0574A}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Microsoft JhengHei','微軟正黑體',system-ui,-apple-system,'PingFang TC','Noto Sans TC',sans-serif}
 a{color:inherit;text-decoration:none}
-header{padding:26px 16px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#14110D,#0B0A09)}
+header{padding:26px 16px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(11,10,9,.97),rgba(11,10,9,.86) 55%,rgba(11,10,9,.35)),#0B0A09 url(img/hero/rewards.webp) right center/auto 100% no-repeat}
 header>*,main{max-width:1100px;margin-left:auto;margin-right:auto}
 .eye{display:block;font-size:12px;letter-spacing:.32em;color:var(--gold)}
 h1{margin:4px 0 0;font:600 26px/1.3 'Noto Serif TC',serif;letter-spacing:.06em}
@@ -26,10 +27,10 @@ main{padding:8px 12px 90px}
 .t .im img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
 .t .bd{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px;flex:1}
 .t .nm{font-size:13.5px;line-height:1.35;color:#F7F0DF}
-.t .tg{font-size:11px;color:var(--dim2)}
+.t .tg{font-size:12px;color:var(--dim2)}
 .t .rw{margin-top:auto;font-size:13px;font-weight:700;color:#16120C;background:var(--gold2);border-radius:6px;padding:3px 7px;line-height:1.35}
 .t .rw.k1{background:#E8CD8A}.t .rw.k2{background:#C9E3B4}.t .rw.k3{background:#B9D3F0}.t .rw.k4{background:#F2C9A8}.t .rw.k5{background:#E3C4EE}
-.t .full{font-size:11.5px;color:var(--dim);line-height:1.4}
+.t .full{font-size:12.5px;color:var(--dim);line-height:1.4}
 .t .pr{font-size:12px;color:var(--gold2)}
 .t .nw{position:absolute;z-index:3;top:7px;left:7px;background:var(--new);color:#fff;font:700 11px/1 system-ui;border-radius:4px;padding:4px 6px;letter-spacing:.04em}
 .t .ch{position:absolute;z-index:3;top:7px;right:7px;font-size:10.5px;border:1px solid var(--line2);border-radius:999px;padding:0 7px;color:var(--gold2);background:rgba(0,0,0,.45)}
@@ -70,7 +71,7 @@ try{var sv2=JSON.parse(localStorage.getItem('rwall')||'{}');if(sv2.sort)document
 var q=document.getElementById('q');q.oninput=draw;document.getElementById('sort').onchange=function(){save();draw()};document.getElementById('grp').onchange=function(){save();draw()};
 function url(x){if(!x.i)return '#';return x.s==='c'?'../chocolatewiki/#'+encodeURIComponent(x.i):'./#'+encodeURIComponent(x.i)}
 function img(x){return !x.g?'':/^https?:/.test(x.g)?x.g:(x.s==='c'?'../chocolatewiki/':'./')+x.g}
-function tile(x){return '<a class="t" href="'+url(x)+'">'+(x.new?'<span class="nw">NEW '+E(x.new)+'</span>':'')+'<span class="ch">'+(x.s==='c'?'巧克力':'酒')+'</span><div class="im">'+(x.g?'<img loading="lazy" src="'+E(img(x))+'" alt="">':'')+'</div><div class="bd"><div class="nm">'+E(x.n)+'</div><div class="tg">'+E(x.b)+(x.code?'・'+E(x.code):'')+'</div>'+(x.p?'<div class="pr">NT$'+x.p.toLocaleString()+'</div>':'')+/*r391dc*/(x.d&&x.d.length?'<div class="dc">折扣：'+x.d.map(E).join('／')+'</div>':'<div class="dc no">沒有折扣</div>')+'<div class="rw '+(KC[x.k]||'')+'">'+E(x.sh||x.k)+(x.v?'<small style="font-weight:400">（約 $'+x.v.toLocaleString()+'/件）</small>':'')+'</div><div class="full">'+E(x.r)+'</div></div></a>'}
+function tile(x){return '<a class="t" href="'+url(x)+'">'+(x.new?'<span class="nw">NEW '+E(x.new)+'</span>':'')+'<span class="ch">'+(x.s==='c'?'巧克力':'酒')+'</span><div class="im">'+(x.g?'<img loading="lazy" src="'+E(img(x))+'" alt="">':'')+'</div><div class="bd"><div class="nm">'+E(x.n)+'</div><div class="tg">'+E(x.b)+(x.code?'・'+E(x.code):'')+'</div>'+(x.p?'<div class="pr">NT$'+x.p.toLocaleString()+'</div>':'')+/*r391dc*/(x.d&&x.d.length?'<div class="dc">折扣：'+x.d.map(E).join('／')+'</div>':'<div class="dc no">沒有折扣</div>')+'<div class="rw '+(KC[x.k]||'')+'">'+E(x.sh||x.k)+(x.v?'<small style="font-weight:400;font-size:12px">（約 $'+x.v.toLocaleString()+'/件）</small>':'')+'</div><div class="full">'+E(x.r)+'</div></div></a>'}
 function draw(){var k=(q.value||'').trim().toLowerCase(),so=document.getElementById('sort').value,gp=document.getElementById('grp').value;
  document.body.className=st.v;
  var L=I.filter(function(x){if(st.s==='酒類'&&x.s!=='w')return false;if(st.s==='巧克力'&&x.s!=='c')return false;if(st.k!=='全部'&&x.k!==st.k)return false;

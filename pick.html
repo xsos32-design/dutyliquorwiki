@@ -8,8 +8,8 @@
 :root{--bg:#100E0B;--bg2:#1B1713;--line:rgba(201,164,92,.28);--gold:#C9A45C;--gold2:#E8CD8A;--ink:#F3E9D2;--dim:#B3AFA6;--dim2:#8A8478}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans TC',system-ui,sans-serif}
 a{color:inherit}
-header{position:relative;padding:28px 18px 22px;background:#100E0B url(img/brand/hero26.webp) right center/auto 100% no-repeat;border-bottom:1px solid var(--line)}
-header::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,9,.96),rgba(14,12,9,.8) 55%,rgba(14,12,9,.35))}
+header{position:relative;padding:28px 18px 22px;background:#100E0B url(img/hero/pick.webp) right center/auto 100% no-repeat;border-bottom:1px solid var(--line)}
+header::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,12,9,.96),rgba(14,12,9,.72) 50%,rgba(14,12,9,.15))}
 header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#8E6E33,#E8CD8A 40%,#C9A45C 70%,#8E6E33)}
 header>*{position:relative}.back{display:inline-block;font-size:13px;color:var(--gold2);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:999px;margin-bottom:10px}
 h1{margin:0;font:700 26px/1.3 'Noto Serif TC',serif;letter-spacing:.04em}header p{margin:6px 0 0;color:#DCD8D0;font-size:14px;max-width:46ch}
@@ -32,7 +32,7 @@ main{max-width:1100px;margin:0 auto;padding:16px}
 .empty{padding:30px;text-align:center;color:var(--dim)}
 .more{display:block;margin:16px auto;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--gold2);font:inherit;cursor:pointer}
 footer{padding:20px 16px 40px;text-align:center;color:var(--dim2);font-size:12px}
-@media (max-width:600px){h1{font-size:23px}header{background-position:70% center;background-size:auto 100%}header::before{background:linear-gradient(180deg,rgba(14,12,9,.9),rgba(14,12,9,.82))}.grid{grid-template-columns:1fr}}
+@media (max-width:600px){h1{font-size:23px}header{background-position:right center;background-size:auto 100%}header::before{background:linear-gradient(180deg,rgba(14,12,9,.9),rgba(14,12,9,.82))}.grid{grid-template-columns:1fr}}
 </style><style id="r32">/* r32 質感層：AI 生成材質（皮革底紋、絲絨、拉絲香檳金）套用到全站按鈕與區塊 */
 html.noir{--r32g:url(img/brand/tex_gold.webp);--r32v:url(img/brand/tex_velvet.webp);--r32l:url(img/brand/tex_leather.webp)}
 html.noir body{background-color:#0B0A09;background-image:linear-gradient(rgba(11,10,9,.62),rgba(11,10,9,.62)),var(--r32l);background-size:auto,256px 256px;background-attachment:scroll}

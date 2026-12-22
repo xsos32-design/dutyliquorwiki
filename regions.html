@@ -260,4 +260,31 @@ html[data-xwmode=light] .wct td[data-l]::before,html[data-xwmode=light] .wcl td[
  function later(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(start,{timeout:4000});},1800);}
  if(document.readyState==='complete')later();else window.addEventListener('load',later);
 })();
-</script></body></html>
+</script><style id="r439cx">
+.rg.cx.cxc>.cximg,.rg.cx.cxc>.cxdl,.rg.cx.cxc>details{display:none}
+.rg.cx>h3{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cxtg,.cxmore{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;margin-top:8px;padding:10px;border-radius:10px;border:1px dashed rgba(201,164,92,.5);color:var(--gold2,#E8CD8A);font-size:13.5px;cursor:pointer}
+.cxbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font-size:13px;color:#CFC8BA}
+.cxbar button{all:unset;box-sizing:border-box;padding:8px 14px;border-radius:999px;border:1px solid rgba(201,164,92,.55);color:var(--gold2,#E8CD8A);font-size:13.5px;cursor:pointer;background:rgba(201,164,92,.08)}
+.cxfold{position:relative;max-height:300px;overflow:hidden}
+.cxfold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(11,10,9,0),var(--bg,#0B0A09));pointer-events:none}
+html[data-xwmode=light] .cxfold::after{background:linear-gradient(180deg,rgba(246,241,231,0),#F6F1E7)}
+html[data-xwmode=light] .cxbar{color:#5A5246}
+</style><script id="r439cxjs">/* r439 桶型卡收合：預設只看名稱＋本店支數＋風味；點卡片標題或「看完整說明」展開；從別頁連到 #c-xxx 會自動展開並捲到那張 */
+(function(){var cask=document.getElementById('cask');if(!cask||!cask.querySelector)return;
+ var cards=[].slice.call(cask.querySelectorAll('article.rg.cx'));if(!cards.length)return;
+ function set(c,open){c.classList.toggle('cxc',!open);var b=c.querySelector('.cxtg');if(b){b.textContent=open?'收起 ▴':'看完整說明 ▾';b.setAttribute('aria-expanded',open?'true':'false');}}
+ cards.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='cxtg';c.appendChild(b);set(c,false);});
+ var folds=['c-sherry','c-winecask'].map(function(i){return document.getElementById(i);}).filter(Boolean);
+ function unfold(f){if(!f.classList.contains('cxfold'))return;f.classList.remove('cxfold');var m=f.nextElementSibling;if(m&&m.classList.contains('cxmore'))m.remove();}
+ folds.forEach(function(f){f.classList.add('cxfold');var m=document.createElement('button');m.type='button';m.className='cxmore';m.textContent='展開完整說明 ▾';f.parentNode.insertBefore(m,f.nextSibling);m.addEventListener('click',function(){unfold(f);});});
+ var bar=document.createElement('div');bar.className='cxbar';bar.innerHTML='<span>共 '+cards.length+' 種桶型，點名稱看完整說明</span><button type="button">全部展開</button>';
+ var nav=cask.querySelector('.cxnav');if(nav)nav.parentNode.insertBefore(bar,nav.nextSibling);
+ var all=false;bar.querySelector('button').addEventListener('click',function(){all=!all;cards.forEach(function(c){set(c,all);});folds.forEach(function(f){if(all)unfold(f);});this.textContent=all?'全部收起':'全部展開';});
+ cask.addEventListener('click',function(e){if(e.target.closest('a,summary,details'))return;var b=e.target.closest('.cxtg'),h=b?null:e.target.closest('article.rg.cx>h3');var c=(b||h)&&(b||h).parentNode;if(!c)return;
+  var open=c.classList.contains('cxc');set(c,open);if(!open){var r=c.getBoundingClientRect();if(r.top<60)window.scrollBy(0,r.top-70);}});
+ function go(){var id=decodeURIComponent((location.hash||'').slice(1));if(!id||id.indexOf('=')>=0)return;var t=document.getElementById(id);if(!t||!cask.contains(t))return;
+  var c=t.closest('article.rg.cx');if(c)set(c,true);folds.forEach(function(f){if(f===t||f.contains(t))unfold(f);});
+  setTimeout(function(){var y=t.getBoundingClientRect().top+window.pageYOffset-64;window.scrollTo(0,y);},80);}
+ window.addEventListener('hashchange',go);go();
+})();</script></body></html>

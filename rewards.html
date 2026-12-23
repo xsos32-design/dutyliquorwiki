@@ -32,7 +32,7 @@ main{padding:8px 12px 90px}
 .t .rw.k1{background:#E8CD8A}.t .rw.k2{background:#C9E3B4}.t .rw.k3{background:#B9D3F0}.t .rw.k4{background:#F2C9A8}.t .rw.k5{background:#E3C4EE}
 .t .full{font-size:12.5px;color:var(--dim);line-height:1.4}
 .t .pr{font-size:12px;color:var(--gold2)}
-.t .nw{position:absolute;z-index:3;top:7px;left:7px;background:var(--new);color:#fff;font:700 11px/1 system-ui;border-radius:4px;padding:4px 6px;letter-spacing:.04em}
+.t .nw{position:absolute;z-index:3;top:7px;left:7px;background:#B5382A;color:#fff;font:700 11px/1 system-ui;border-radius:4px;padding:4px 6px;letter-spacing:.04em}
 .t .ch{position:absolute;z-index:3;top:7px;right:7px;font-size:10.5px;border:1px solid var(--line2);border-radius:999px;padding:0 7px;color:var(--gold2);background:rgba(0,0,0,.45)}
 .small .t .full,.small .t .tg,.small .t .pr,.small .t .ch{display:none}.small .t .nw{font-size:9.5px;padding:3px 4px}.small .t .nm{font-size:12px}.small .t .rw{font-size:11.5px}
 .list .wall{display:block}
@@ -44,14 +44,14 @@ main{padding:8px 12px 90px}
 @media(max-width:760px){.tools{position:static}}
 .list .t{position:relative;align-items:flex-start;padding-top:32px}.list .t .im{align-self:center}.list .t .nw,.list .t .ch{top:8px}
 @media print{.tools,header p,.foot{display:none}body{background:#fff;color:#000}.t{border-color:#999;background:#fff;break-inside:avoid}.t .nm,.grp{color:#000}.t .im{background:#fff}}
-/*r391dc*/.dc{display:inline-block;margin:4px 0 2px;padding:3px 8px;border-radius:8px;background:#E8432F;color:#fff;font-size:13px;font-weight:700;letter-spacing:.3px}.dc.no{background:transparent;color:#8E8A84;border:1px solid rgba(255,255,255,.18);font-weight:400}body.small .dc{font-size:11px;padding:2px 6px}</style></head><body>
-<header><span class="eye">SALES REWARDS</span><h1>銷售獎勵圖牆</h1><p id="hd"></p></header>
+/*r391dc*/.dc{display:inline-block;margin:4px 0 2px;padding:3px 8px;border-radius:8px;background:#E8432F;color:#fff;font-size:13px;font-weight:700;letter-spacing:.3px}.dc.no{background:transparent;color:#8E8A84;border:1px solid rgba(255,255,255,.18);font-weight:400}body.small .dc{font-size:11px;padding:2px 6px}</style><style id="r440top">body{padding-top:calc(49px + env(safe-area-inset-top,0px))}@media print{body{padding-top:0}#xwlph{display:none}}#xwlph{height:51px}</style></head><body>
+<header><span class="eye">SALES REWARDS</span><h1>銷售獎勵圖牆</h1><p id="hd"></p></header><script class="r440hd">(function(){var s=document.currentScript,h=s.previousElementSibling;if(!h)return;[].forEach.call(h.querySelectorAll("h1,p,.eye,.eb"),function(e){if(e.closest("nav"))return;var f=parseFloat(getComputedStyle(e).fontSize),n=f<12?Math.max(f*1.2,13):f<20?f*1.12:f<28?f*1.06:f;n=Math.round(n*2)/2;e.setAttribute("data-xwns","");if(n>f+.2)e.style.fontSize=n+"px";});})();</script>
 <main><div class="tools">
 <input class="q" id="q" type="search" placeholder="搜尋品名、品牌、品號，例如：帝王、Macallan、Godiva" aria-label="搜尋">
 <div class="row" id="r-s"><b>類別</b></div>
 <div class="row" id="r-k"><b>獎勵</b></div>
-<div class="row"><span class="pair"><b>排序</b><select id="sort"><option value="v">每件獎勵 高→低</option><option value="b">品牌</option><option value="p">售價 高→低</option><option value="new">新增優先</option></select></span>
-<span class="pair"><b>分組</b><select id="grp"><option value="b">依品牌</option><option value="k">依獎勵類型</option><option value="">不分組</option></select></span></div>
+<div class="row"><span class="pair"><b>排序</b><select id="sort" aria-label="排序"><option value="v">每件獎勵 高→低</option><option value="b">品牌</option><option value="p">售價 高→低</option><option value="new">新增優先</option></select></span>
+<span class="pair"><b>分組</b><select id="grp" aria-label="分組方式"><option value="b">依品牌</option><option value="k">依獎勵類型</option><option value="">不分組</option></select></span></div>
 <div class="row" id="r-v"><b>顯示</b></div>
 <div class="cnt" id="cnt"></div></div>
 <div id="out"></div>

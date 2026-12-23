@@ -45,7 +45,7 @@
    if(cur==='kbw'||cur==='kbc'){var t=document.querySelector('#kbview .kbtop');if(!t)return false;if(document.querySelector('#kbview .xwlearn'))return true;var d=bar();t.parentNode.insertBefore(d,t.nextSibling);setTimeout(function(){center(d);},50);return true;}
    if(document.querySelector('.xwlearn'))return true;
    var x=document.getElementById('xwbar');if(!x&&document.readyState!=='complete')return false;
-   var d=bar();if(x&&x.parentNode)x.parentNode.insertBefore(d,x.nextSibling);else document.body.insertBefore(d,document.body.firstChild);center(d);return true;}
+   var d=bar(),ph=document.getElementById('xwlph');if(ph)ph.remove();if(x&&x.parentNode)x.parentNode.insertBefore(d,x.nextSibling);else document.body.insertBefore(d,document.body.firstChild);center(d);return true;}
   var n=0;(function tick(){if(put())return;if(++n<60)setTimeout(tick,250);})();
   if(cur==='kbw'||cur==='kbc')(function ob(){if(!document.body){setTimeout(ob,200);return;}new MutationObserver(function(){if(document.body.classList.contains('kbon'))put();}).observe(document.body,{attributes:true,attributeFilter:['class']});})();
  })();

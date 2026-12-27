@@ -31,7 +31,7 @@
    {k:'cal',   t:'活動月曆', s:'酒＋巧克力・幾號到幾號', ico:'cal', u:'https://xsos32-design.github.io/promotion/calendar.html'},
    {k:'promo', t:'活動比較卡', s:'檔期異動・上下月比較', ico:'promo', two:[['酒','promo','https://xsos32-design.github.io/promotion/'],['巧克力','cpromo','https://xsos32-design.github.io/chocolatepromo/']]},
    {k:'card',  t:'折扣小卡', s:'現場快查・折扣一覽', ico:'card', two:[['酒','card','https://xsos32-design.github.io/promotion/card.html'],['巧克力','ccard','https://xsos32-design.github.io/chocolatepromo/card.html']]},
-   {k:'owner', t:'負責人折扣圖', s:'巧克力・選負責人看本月折扣', ico:'layers', u:'https://xsos32-design.github.io/promotion/owner.html'},
+   {k:'owner', t:'負責人折扣圖', s:'巧克力・管貨分配表＋本月折扣', ico:'layers', u:'https://xsos32-design.github.io/promotion/owner.html'},
    {k:'rwall', t:'銷售獎勵圖牆', s:'酒＋巧克力・獎金／贈酒／Push Money', ico:'shelf', u:'https://xsos32-design.github.io/dutyliquorwiki/rewards.html'},
    {k:'buzz',  t:'近期話題商品', s:'代言・聯名・得獎・國內外兩年內', ico:'buzz', u:'https://xsos32-design.github.io/dutyliquorwiki/buzz.html'}
   ]},

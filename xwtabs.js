@@ -129,7 +129,7 @@
  function shortv(v){v=(v||'').replace(/\s+/g,' ').trim();var m=v.split(/[（(，,；;]/)[0].trim()||v;return m.length>18?m.slice(0,18)+'…':m;}
 
  /* r313 網路參考價（台灣 FindPrice、日本樂天）：商品名下一行，明細在「喝起來」的規格與備註 */
- var WPP=null;function wpGet(){if(!WPP){var b=(document.querySelector('script[src*="xwtabs.js"]')||{}).src||'https://xsos32-design.github.io/dutyliquorwiki/xwtabs.js';b=b.replace(/xwtabs\.js.*$/,'');WPP=fetch(b+(W?'webprice.json?v=0d8285bc':'cwebprice.json?v=3dce7f74')).then(function(r){return r.json();}).catch(function(){return null;});}return WPP;}
+ var WPP=null;function wpGet(){if(!WPP){var b=(document.querySelector('script[src*="xwtabs.js"]')||{}).src||'https://xsos32-design.github.io/dutyliquorwiki/xwtabs.js';b=b.replace(/xwtabs\.js.*$/,'');WPP=fetch(b+(W?'webprice.json?v=0d8285bc':'cwebprice.json?v=2534a94b')).then(function(r){return r.json();}).then(function(J){if(J&&J.date)window.__WPD=J.date;return J;}).catch(function(){return null;});}return WPP;}
  function ntd(x){return 'NT$'+Math.round(x).toLocaleString('en-US');}
  function wpLine(card,meta,sum){wpGet().then(function(J){if(!J||!J.m)return;var d=J.m[card.id];if(!d)return;var el=document.createElement('div');el.className='xtwp';el.setAttribute('data-xwns','1');var a=[];
   if(d.no){el.className='xtwp xtwpno';el.innerHTML='<span class="xtwpk">網路參考價</span>網路查無同款<i>・</i>'+d.no+(d.ov?'<i>・</i>其他年份 '+d.ov[0]+' 日本樂天 約 <b>'+ntd(d.ov[1])+'</b><button type="button" class="xtsumgo">明細 ›</button>':'');var bb=el.querySelector('button');if(bb)bb.addEventListener('click',function(){show(card,'taste',true);});meta.insertBefore(el,sum.nextSibling);return;}
@@ -161,7 +161,7 @@
     if(d.alt){var al='<span class="xtptn">同款查無，最接近：</span>約 <b>'+ntd(d.alt[0])+'</b>'+(d.alt[3]?'<small>'+esc(d.alt[3])+'</small>':'')+'<span class="xtpta">'+esc(d.alt[2])+'；'+esc(d.alt[4])+'</span>';if(d.alt[1]==='tw'&&!d.tw)tw=al;else if(d.alt[1]!=='tw'&&!d.jp&&!d.fo)fo=al;}
     if(d.pv&&(d.tw||d.jp||d.fo)){var ref=d.tw?d.tw[0]:Math.min.apply(null,[d.jp,d.fo&&d.fo[0]].filter(Boolean));if(ref){var df=d.pv-ref,pc=Math.round(Math.abs(df)/ref*100);var wh=d.tw?'台灣':'國外';
      cmp='<span class="xtpc '+(df<=0?'lo':'hi')+'">本店'+(Math.abs(df)<1?'和'+wh+'網路最低價一樣':'比'+wh+'網路最低'+(df<0?'便宜 ':'貴 ')+ntd(Math.abs(df))+'（'+pc+'%）')+'</span>';}}}
-   var h=row('免稅價格',duty()+cmp,'xtptd')+row('網路價格',sub('台灣',tw)+sub('國外',fo))+(W&&d?'<button type="button" class="xtsumgo xtptgo">價格明細與來源 ›</button>':(d?'<span class="xtpta">巧克力網路價：網路搜尋商品頁 2026/11/30；國外價依當日匯率換算、未含運費關稅</span>':''));
+   var h=row('免稅價格',duty()+cmp,'xtptd')+row('網路價格',sub('台灣',tw)+sub('國外',fo))+(W&&d?'<button type="button" class="xtsumgo xtptgo">價格明細與來源 ›</button>':(d?'<span class="xtpta">巧克力網路價：網路搜尋商品頁 '+(window.__WPD||'2026/11/30')+'；國外價依當日匯率換算、未含運費關稅</span>':''));
    if(box.__h===h)return;box.__h=h;box.innerHTML=h;
    var bb=box.querySelector('.xtptgo');if(bb)bb.addEventListener('click',function(){show(card,'taste',true);});}
   draw(null);meta.insertBefore(box,sum.nextSibling);if(pb)pb.classList.add('xtpthide');

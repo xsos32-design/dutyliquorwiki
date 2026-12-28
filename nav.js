@@ -22,6 +22,9 @@
 
  var N_W=849, N_C=326;   /* 商品數：build_search.py 每次重建搜尋資料時自動改寫 */
  var GROUPS=[
+  {g:'總入口', items:[
+   {k:'tonight', t:'今晚', s:'站位・屆期條碼・業績・活動・全部工具', ico:'log', u:'https://xsos32-design.github.io/tonight/'}
+  ]},
   {g:'查商品', items:[
    {k:'wiki',  t:'酒類速讀檔案', s:N_W+' 支・話術／規格／圖片', ico:'wiki', u:'https://xsos32-design.github.io/dutyliquorwiki/'},
    {k:'choc',  t:'巧克力速讀檔案', s:N_C+' 項・10 大類・話術／商訓', ico:'choc', u:'https://xsos32-design.github.io/chocolatewiki/'},

@@ -4821,7 +4821,7 @@ if(document.readyState!=='loading')scan();else document.addEventListener('DOMCon
 })();</script><style id="r17-font">html body,html body *:not(svg):not(path):not(circle):not(rect){font-family:"Microsoft JhengHei","微軟正黑體",system-ui,-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif!important}
 section.card .en,#r16home .en,.en,i.en,.navhead .sub{font-style:normal!important}</style><script id="kbl-js">(function(){var st=0;function put(J){[].forEach.call(document.querySelectorAll('.kblazy'),function(d){var h=J[d.getAttribute('data-kbl')];if(h==null)return;var w=document.createElement('div');w.innerHTML=h;var f=document.createDocumentFragment();while(w.firstChild)f.appendChild(w.firstChild);d.parentNode.replaceChild(f,d);});}
 function k2(){var v=document.getElementById('kbview');return v&&v.getAttribute('data-kb2');}
-function U(){var a=['kb-lazy.json?v=9b109723a9'],b=k2();if(b)a.push(b);return a;}
+function U(){var a=['kb-lazy.json?v=9b05752d44'],b=k2();if(b)a.push(b);return a;}
 function L(){return U().map(function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();}).catch(function(){return null;});});}
 /*r274warm*/window.addEventListener('load',function(){setTimeout(function(){var c=navigator.connection;if(st||!k2()||(c&&(c.saveData||/2g/.test(c.effectiveType||''))))return;U().forEach(function(u){try{fetch(u).then(function(r){return r.blob();}).catch(function(){});}catch(e){}});},6000);});
 function go(){if(st)return;st=1;Promise.all(L()).then(function(A){var J={},ok=1;A.forEach(function(x){if(!x){ok=0;return;}for(var k in x)J[k]=x[k];});put(J);st=ok?2:0;if(!ok)[].forEach.call(document.querySelectorAll('.kblazy .kbnote'),function(n){n.textContent='這一章需要連線才能第一次載入，連上網路後再打開一次。';});});}

@@ -196,3 +196,33 @@
   new MutationObserver(function(){if(document.body.classList.contains('kbon'))later();}).observe(document.body,{attributes:true,attributeFilter:['class']});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+
+/* r462 商品卡：一句話定位移到品名下、比價改小字、最小字級 12px、金色只給價格與可點的東西 */
+(function(){
+ if(window.__xr462) return; window.__xr462=1;
+ var st=document.createElement('style'); st.id='xr462-css';
+ st.textContent='html body .xtgh small,html body .bsrc,html body .lbl,html body .stsrc small,html body .pill.ean,html body .cal-lab,html body .pk,html body .xwwarn,html body .ic-credit,html body footer,html body footer *,html body .r54per{font-size:12px!important}'
+  +'.meta .xr462pos{margin:12px 0 4px;font-size:16.5px;line-height:1.65;font-weight:500;color:var(--ink,#F3EAD7);letter-spacing:.01em}'
+  +'.sec.xr462src{display:none!important}'
+  +'.xtpt .xtpc{font-size:12.5px!important;font-weight:400!important;color:var(--mut,#B9B5AE)!important;margin-top:3px}'
+  +'html[data-xwmode=l] .xtpt .xtpc,html[data-theme=light] .xtpt .xtpc{color:#6B645A!important}'
+  +'.body .xtgh{color:var(--ink,#F3EAD7)!important}';
+ (document.head||document.documentElement).appendChild(st);
+ function f12(root,sel){var es=root.querySelectorAll(sel); for(var i=0;i<es.length;i++){if(parseFloat(getComputedStyle(es[i]).fontSize)<12) es[i].style.setProperty('font-size','12px','important');}}
+ if(/\/calendar\.html$/.test(location.pathname)){var c12=function(){f12(document,'.cal-lab,.ct');}; window.addEventListener('load',function(){c12(); setTimeout(c12,1200);});}
+ function mv(card){
+  if(!card.__f12){card.__f12=1; f12(card,'.pill.ean,.lbl,.pricebar .pill');}
+  var m=card.querySelector('.chead .meta'); if(!m||m.querySelector('.xr462pos')) return;
+  var secs=card.querySelectorAll('.body>.sec');
+  for(var i=0;i<secs.length;i++){var h=secs[i].querySelector('h3');
+   if(h&&/一句話定位/.test(h.textContent)){var p=secs[i].querySelector('p'); if(!p||!p.textContent.trim()) return;
+    var d=document.createElement('p'); d.className='xr462pos'; d.textContent=p.textContent.trim();
+    var en=m.querySelector('.en')||m.querySelector('.zh'); if(!en) return; try{var od=getComputedStyle(en).order; if(od&&od!=='0') d.style.order=od;}catch(e){} en.parentNode.insertBefore(d,en.nextSibling); secs[i].classList.add('xr462src'); return;}}
+ }
+ function scan(){var hs=document.querySelectorAll('.chead'); for(var i=0;i<hs.length;i++){if(hs[i].__x462) continue; hs[i].__x462=1; if(io) io.observe(hs[i]); else if(hs[i].parentNode) mv(hs[i].parentNode);}}
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.parentNode){mv(e.target.parentNode);}});},{rootMargin:'600px'}):null;
+ var tm=0; function later(){clearTimeout(tm); tm=setTimeout(scan,120);}
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',later); else later();
+ window.addEventListener('load',later); window.addEventListener('hashchange',later);
+ try{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
+})();

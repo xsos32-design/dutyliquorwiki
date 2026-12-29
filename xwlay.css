@@ -156,3 +156,24 @@ html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=types] body>header .fbox{ma
  html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>main .tools .row>.row:is(.row,#_r){overflow:visible!important;margin:0!important;padding:0!important;flex:none!important}
 }
 }
+
+/* r469 活動頁：頁首疊兩張圖 → 共用霓虹橫幅（job/kv.js）在活動頁不顯示，同一張圖移到「折扣圖牆」標題列的底圖 */
+@media screen{
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #xwkv{display:none!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art{position:relative;overflow:hidden;min-height:150px;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center;gap:10px;padding:16px!important;border:1px solid rgba(201,164,92,.28)!important;border-radius:14px!important;box-shadow:none!important;background:linear-gradient(90deg,#070a0d 0%,rgba(7,10,13,.94) 34%,rgba(7,10,13,.25) 62%,rgba(7,10,13,.05) 100%),#070a0d url(img/hero/deal_liquor.webp) right 62%/auto 215% no-repeat!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-choc{background-image:linear-gradient(90deg,#070a0d 0%,rgba(7,10,13,.94) 34%,rgba(7,10,13,.25) 62%,rgba(7,10,13,.05) 100%),url(img/hero/deal_choc.webp)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art::before{content:none!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art>div{flex:none!important;max-width:560px}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art h2{font:600 20px/1.4 var(--l-s)!important;color:#F2EBDD!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art h2 .ic{display:none!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art p{font-size:14px!important;line-height:1.6!important;color:#CFC5B2!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art .wl-tog{background:rgba(7,10,13,.86)!important;color:#F2EBDD!important;border:1px solid rgba(232,205,138,.5)!important;min-height:40px;padding:0 14px!important;font-size:14px!important;display:inline-flex!important;align-items:center;gap:8px;margin:0!important}
+}
+@media screen and (max-width:700px){
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art{background:linear-gradient(180deg,rgba(7,10,13,.93) 0%,rgba(7,10,13,.9) 52%,rgba(7,10,13,.12) 82%),#070a0d url(img/hero/deal_liquor.webp) right 78%/auto 150% no-repeat!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-choc{background-image:linear-gradient(180deg,rgba(7,10,13,.93) 0%,rgba(7,10,13,.9) 52%,rgba(7,10,13,.12) 82%),url(img/hero/deal_choc.webp)!important}
+}
+/* r469 頁首圖左上角的「韋」圓章剛好落在畫面正中、被上方列切一半 → 底色蓋到圖的左緣 */
+@media screen and (min-width:701px){
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] body>header.top::before{background:linear-gradient(90deg,#0E0C09 0,#0E0C09 calc(100% - 640px),rgba(14,12,9,.5) calc(100% - 440px),rgba(14,12,9,.2) 100%)!important}
+}

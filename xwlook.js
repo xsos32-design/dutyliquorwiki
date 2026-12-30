@@ -67,7 +67,7 @@
  var EN={'商訓知識庫':'LEARN','查詢工具':'TOOLS','本月與練習':'THIS MONTH'};
  var css=''
  /* 區塊標題：中文＋英文小字＋金線 */
- +'html:not(#_xa):not(#_xb) .r59h.xl,html:not(#_xa):not(#_xb) .r59hd .r59h.xl{display:flex;align-items:center;gap:10px;font-family:"Noto Serif TC",serif;font-size:17px!important;letter-spacing:3px;color:#EAD9B0!important;font-weight:600;margin:14px 2px 0!important}'
+ +'html:not(#_xa):not(#_xb) .r59h.xl,html:not(#_xa):not(#_xb) .r59hd .r59h.xl{display:flex;align-items:center;gap:10px;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:17px!important;letter-spacing:3px;color:#EAD9B0!important;font-weight:600;margin:14px 2px 0!important}'
  +'html:not(#_xa):not(#_xb) .r59h.xl i{font-style:normal;font-family:"Cormorant Garamond",Georgia,serif;font-size:12px;letter-spacing:3px;color:#C9A45C}'
  +'html:not(#_xa):not(#_xb) .r59h.xl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,164,92,.55),rgba(201,164,92,0))}'
  +'html:not(#_xa):not(#_xb) .r59hd{align-items:center!important}'

@@ -10,12 +10,12 @@
  /*xwtheme*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwtheme.js?v=2394f625';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwwhy*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwwhy.js?v=fbdf30fd';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /*xwvid*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwvid.js?v=bffce89f';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
-/*xwslim*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwslim.js?v=251991d8';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+/*xwslim*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwslim.js?v=4b3c471a';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /*xwtabs*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwtabs.js?v=8dd1897b';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /*xwbace*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwbace.js?v=aca6d391';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /*xwwine*/(function(){try{if(!/\/dutyliquorwiki\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwwine.js?v=7c6263fa';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwsay*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwsay.js?v=16c832f4';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
- /*xwlook*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwlook.js?v=b4749989';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+ /*xwlook*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwlook.js?v=35327dcc';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwmemo*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwmemo.js?v=e3e84090';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwbuzz*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;window.__xwBuzzV='e338a0d8';var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwbuzz.js?v=49427ea7';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwback*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwback.js?v=895ddcc2';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
@@ -36,7 +36,7 @@
    {k:'promo', t:'活動比較卡', s:'檔期異動・上下月比較', ico:'promo', two:[['酒','promo','https://xsos32-design.github.io/promotion/'],['巧克力','cpromo','https://xsos32-design.github.io/chocolatepromo/']]},
    {k:'card',  t:'折扣小卡', s:'現場快查・折扣一覽', ico:'card', two:[['酒','card','https://xsos32-design.github.io/promotion/card.html'],['巧克力','ccard','https://xsos32-design.github.io/chocolatepromo/card.html']]},
    {k:'owner', t:'負責人折扣圖', s:'巧克力・管貨分配表＋本月折扣', ico:'layers', u:'https://xsos32-design.github.io/promotion/owner.html'},
-   {k:'rwall', t:'銷售獎勵圖牆', s:'酒＋巧克力・獎金／贈酒／Push Money', ico:'shelf', u:'https://xsos32-design.github.io/dutyliquorwiki/rewards.html'},
+   {k:'rwall', t:'銷售獎勵圖牆', s:'酒＋巧克力・獎金／贈酒／Push Money', ico:'shelf', u:'https://xsos32-design.github.io/'+(/\/choco/.test(location.pathname)?'chocolatepromo':'promotion')+'/#rewards'},
    {k:'buzz',  t:'近期話題商品', s:'代言・聯名・得獎・國內外兩年內', ico:'buzz', u:'https://xsos32-design.github.io/dutyliquorwiki/buzz.html'}
   ]},
   {g:'學習', items:[

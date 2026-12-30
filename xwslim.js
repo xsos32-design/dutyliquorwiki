@@ -22,13 +22,14 @@
   if(!h){h=hdr(sec,title,sum);sec.insertBefore(h,sec.firstChild);}else if(sum&&h.querySelector('span').textContent!==sum)h.querySelector('span').textContent=sum;
   sec.classList.add('xsl');}
  function setI(im,a){a.forEach(function(x){if(im.style.getPropertyValue(x[0])!==x[1])im.style.setProperty(x[0],x[1],'important');});}
+ /* r470 手機商品照縮小，價格才進得了第一個畫面 */var HH=innerWidth<=900?'30vh':'56vh';
  function slim(card){
   if(!card.classList.contains('xslcard'))card.classList.add('xslcard');
   var shs=card.querySelector('.shots');
   if(shs){[].forEach.call(shs.querySelectorAll(':scope>.shot'),function(sh){var im=sh.querySelector('img');if(!im)return;
     if(sh.classList.contains('r61kv')){sh.classList.add('xslp');setI(im,[['width','100%'],['height','56vh'],['max-height','56vh'],['object-fit','cover'],['object-position','top']]);}
-    else setI(im,[['height','56vh'],['max-height','56vh'],['object-fit','contain']]);});
-   setI(shs,[['height','auto'],['max-height','calc(56vh + 90px)']]);}
+    else setI(im,[['height',HH],['max-height',HH],['object-fit','contain']]);});
+   setI(shs,[['height','auto'],['max-height','calc('+(shs.querySelector(':scope>.r61kv')?'56vh':HH)+' + 90px)']]);}
   var mm=card.querySelector('.mmsec');if(mm)fold(mm,'一眼記住',T(mm,'.mmmn').replace(/^記憶口訣\s*/,''));
   var sp=card.querySelector('.xtspec');if(sp)fold(sp,'規格與風味輪','容量・度數・產區・木桶・風味輪');
   var tv=card.querySelector('.triv');if(tv)fold(tv,'小知識',tv.querySelectorAll('li').length+' 則・跟客人聊這個');

@@ -2,7 +2,7 @@
    只放「版面規格」：頁首、標題、按鈕、分隔線、對齊。改版面改這一支，不要再往各頁加 <style> 補丁。
    來源 site_tools/fix/r468_assets/xwlay.src.css（html:not(#_l1):not(#_l2):not(#_l3):not(#_l4) 會換成高權重前綴）→ 產生 dutyliquorwiki/xwlay.css */
 @media screen{
-:root{--l-w:1100px;--l-g:16px;--l-h:#F2EBDD;--l-gold:#E8CD8A;--l-t:#CFC5B2;--l-line:rgba(201,164,92,.2);--l-s:"Noto Serif TC","Songti TC","PMingLiU",serif}
+:root{--l-w:1100px;--l-g:16px;--l-h:#F2EBDD;--l-gold:#E8CD8A;--l-t:#CFC5B2;--l-line:rgba(201,164,92,.2);--l-s:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
 html[data-xwmode=light]{--l-h:#2A2118;--l-gold:#7A5718;--l-t:#5B4E3D;--l-line:rgba(122,87,24,.22)}
 html[data-lp=changelog]{--l-w:860px}html[data-lp=memo]{--l-w:980px}html[data-lp=compare]{--l-w:1200px}html[data-lp=video],html[data-lp=promo]{--l-w:1180px}
 
@@ -13,7 +13,7 @@ html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>header .top-in,html:n
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>header :is(h1,.eye,em,p.eyebrow,p){margin-left:0!important;margin-right:0!important;text-align:left!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>header>*{position:relative}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] :is(.eye,p.eyebrow),html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>header.hero>em{display:block!important;font:600 12px/1.5 "Inter","Noto Sans TC",sans-serif!important;letter-spacing:.2em!important;color:#C9A45C!important;margin:0 0 6px!important;max-width:none!important}
-html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>header h1,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=calendar] #view-cal .cal-head h2,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=owner] #r124h{font:600 28px/1.3 var(--l-s)!important;letter-spacing:.04em!important;color:var(--l-h)!important;-webkit-text-fill-color:currentColor!important;background:none!important;text-shadow:none!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>header h1,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=calendar] #view-cal .cal-head h2,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=owner] #r124h{font:800 28px/1.3 var(--l-s)!important;letter-spacing:.04em!important;color:var(--l-h)!important;-webkit-text-fill-color:currentColor!important;background:none!important;text-shadow:none!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>header h1::before,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>header h1::after{content:none!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>header :is(p.lead,p.sub,p:not(.eyebrow):not(.wkhub-t)){font-size:15px!important;line-height:1.65!important;letter-spacing:0!important;color:var(--l-t)!important;max-width:720px!important;margin-top:8px!important;margin-bottom:0!important}
 
@@ -22,7 +22,7 @@ html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>main{padding-left:var
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=compare] body>main,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=types] body>main,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=winekit] body>main{max-width:var(--l-w)!important;margin-left:auto!important;margin-right:auto!important}
 
 /* 3 標題三級 */
-html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>main h2,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>main .sec h2{font-family:var(--l-s)!important;font-weight:600!important;font-size:21px!important;line-height:1.4!important;letter-spacing:.03em!important;color:var(--l-gold)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>main h2,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>main .sec h2{font-family:var(--l-s)!important;font-weight:800!important;font-size:21px!important;line-height:1.4!important;letter-spacing:.03em!important;color:var(--l-gold)!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=pick] body>main .step h2{font-family:inherit!important;font-size:15px!important;letter-spacing:.06em!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=changelog] body>main article h2{font-family:inherit!important;font-size:17px!important;letter-spacing:0!important;color:var(--l-h)!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp] body>main :is(.day,.grp>h2,.grp h3){font-family:var(--l-s)!important}
@@ -48,13 +48,13 @@ html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .top-in{display:flex
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .top-in>div:first-child{flex:1 1 320px}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tally{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px!important;margin:0!important;flex:1 1 300px;max-width:470px}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tally>div{padding:10px 12px!important;border-radius:12px!important;margin:0!important;border:1px solid var(--l-line)!important}
-html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tally b{display:block;font:600 22px/1.2 var(--l-s)!important;color:var(--l-gold)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tally b{display:block;font:800 22px/1.2 var(--l-s)!important;color:var(--l-gold)!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tally span{display:block;font-size:13px!important;line-height:1.35!important;margin-top:2px;white-space:normal!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #ver{font-size:12px!important;letter-spacing:0!important}
 /* 區塊：同一種外框，不要左邊粗線 */
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wrap :is(section.anv,section.promo,section.namecard,.clrbox){border:1px solid var(--l-line)!important;border-left-width:1px!important;border-radius:14px!important;box-shadow:none!important;margin:0 0 16px!important;padding:18px 16px!important;background:var(--surface,#16130F)!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .clrbox{padding:0!important}
-html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wrap :is(section.anv,section.promo) h2{font:600 20px/1.4 var(--l-s)!important;letter-spacing:.02em!important;margin:0 0 4px!important;color:var(--l-h)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wrap :is(section.anv,section.promo) h2{font:800 20px/1.4 var(--l-s)!important;letter-spacing:.02em!important;margin:0 0 4px!important;color:var(--l-h)!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .anv h2 small{display:block!important;border:0!important;background:none!important;padding:0!important;margin:2px 0 0!important;font:400 13px/1.5 "Noto Sans TC",sans-serif!important;color:var(--l-t)!important;letter-spacing:0!important}
 /* 全館活動：一列一個，點開看細節 */
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .anv-today{display:none!important}
@@ -111,7 +111,7 @@ html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .psh-btn{font:600 13
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile{border-radius:14px!important;border:1px solid var(--l-line)!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile-h{border:0!important;border-bottom:1px solid var(--l-line)!important;border-left:0!important;padding:12px 14px!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile-h::before{content:none!important}
-html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile-h h3{font:600 19px/1.4 var(--l-s)!important;letter-spacing:.02em!important;color:var(--l-gold)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile-h h3{font:800 19px/1.4 var(--l-s)!important;letter-spacing:.02em!important;color:var(--l-gold)!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile-h p{font-size:13.5px!important;color:var(--l-t)!important;margin:2px 0 0!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile li{border:0!important;border-top:1px solid var(--l-line)!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile li:first-child{border-top:0!important}
@@ -164,7 +164,7 @@ html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art{posi
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-choc{background-image:linear-gradient(90deg,#070a0d 0%,rgba(7,10,13,.94) 34%,rgba(7,10,13,.25) 62%,rgba(7,10,13,.05) 100%),url(img/hero/deal_choc.webp)!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art::before{content:none!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art>div{flex:none!important;max-width:560px}
-html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art h2{font:600 20px/1.4 var(--l-s)!important;color:#F2EBDD!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art h2{font:800 20px/1.4 var(--l-s)!important;color:#F2EBDD!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art h2 .ic{display:none!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art p{font-size:14px!important;line-height:1.6!important;color:#CFC5B2!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-art .wl-tog{background:rgba(7,10,13,.86)!important;color:#F2EBDD!important;border:1px solid rgba(232,205,138,.5)!important;min-height:40px;padding:0 14px!important;font-size:14px!important;display:inline-flex!important;align-items:center;gap:8px;margin:0!important}
@@ -177,3 +177,47 @@ html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .wl-head.wl-choc{bac
 @media screen and (min-width:701px){
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] body>header.top::before{background:linear-gradient(90deg,#0E0C09 0,#0E0C09 calc(100% - 640px),rgba(14,12,9,.5) calc(100% - 440px),rgba(14,12,9,.2) 100%)!important}
 }
+/* r470 活動頁折扣清單、銷售獎勵（使用者 12/30 選 2、11、12） */
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line{display:grid!important;grid-template-columns:72px minmax(0,1fr) auto!important;gap:2px 14px!important;align-items:center!important;padding:10px 14px!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>.galbtn{grid-column:1!important;grid-row:1/span 3!important;width:72px!important;height:72px!important;min-height:0!important;margin:0!important;padding:0!important;position:relative!important;inset:auto!important;border-radius:10px!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>.galbtn .r15th{width:72px!important;height:72px!important;border-radius:10px!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>.galbtn .r15th img{width:100%!important;height:100%!important;object-fit:contain!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>span:first-child{grid-column:2!important;grid-row:1!important;margin:0!important;padding:0!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line a.wlk{font-size:16px!important;line-height:1.45!important;font-weight:700!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow b.no,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow .wlk-i{display:none!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>em.pr{grid-column:3!important;grid-row:1/span 3!important;display:grid!important;justify-items:end!important;align-content:center!important;gap:0!important;margin:0!important;padding:0!important;text-align:right!important;white-space:nowrap!important;font-style:normal!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>em.pr>b{order:9;font:500 14px/1.5 Inter,"Noto Sans TC",sans-serif!important;color:#B9B0A0!important;margin:0!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>em.pr>span{font:700 17px/1.5 Inter,"Noto Sans TC",sans-serif!important;color:#FFB08A!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0!important;font-variant-numeric:tabular-nums}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>em.pr>span~b,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>em.pr>b:not(:last-child){text-decoration:line-through}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>em.pr>i{font-style:normal;font-size:13.5px;color:#B9B0A0}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .views.xv4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .views.xv4 button{padding-left:4px!important;padding-right:4px!important;white-space:nowrap!important}
+@media(max-width:430px){html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .views.xv4 button{font-size:15px!important}}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #view-rw{max-width:var(--l-w);margin:0 auto;padding:14px var(--l-g) 40px;color:#F3EAD7}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] body.xvrw :is(.r448g,#dealsbar){display:none!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrc{display:flex;gap:8px;margin-bottom:10px}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrc[hidden]{display:none}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrc button{min-height:44px;padding:0 18px;border:1px solid rgba(201,164,92,.35);border-radius:22px;background:none;color:inherit;font:600 15.5px/1.2 var(--l-s);cursor:pointer;box-shadow:none}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrc button[aria-pressed=true]{background:#C9A45C;border-color:#C9A45C;color:#17120B}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrs :is(input,select){min-height:46px;border:1px solid rgba(201,164,92,.35);border-radius:10px;background:transparent;color:inherit;font:500 16px/1.2 var(--l-s);padding:0 12px;min-width:0;width:100%;box-sizing:border-box}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrs option{color:#222;background:#fff}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrn{font-size:14px;color:#B9B0A0;margin:10px 0}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrl{border-top:1px solid var(--l-line)}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrr{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--l-line);color:inherit;text-decoration:none}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xri{width:72px;height:72px;display:flex;align-items:center;justify-content:center}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xri img{max-width:100%;max-height:100%;object-fit:contain}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrt b{font:700 16px/1.45 var(--l-s)}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrt i{display:block;font-style:normal;font-size:13.5px;line-height:1.5;color:#B9B0A0}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrt strong{display:block;font-size:14.5px;line-height:1.55;color:#8FD9BC;font-weight:700}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrt em{font:700 12.5px/1.5 var(--l-s);color:#fff;background:#A8321F;border-radius:4px;padding:1px 6px;margin-right:6px}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrp{display:grid;justify-items:end;white-space:nowrap}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrp b{order:9;font:500 14px/1.5 Inter,"Noto Sans TC",sans-serif;color:#B9B0A0}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrp b:only-child{font-size:16px;font-weight:700;color:inherit}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrp span{font:700 17px/1.5 Inter,"Noto Sans TC",sans-serif;color:#FFB08A;font-variant-numeric:tabular-nums}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrp i{font-style:normal;font-size:13.5px;color:#B9B0A0}
+@media(max-width:600px){html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrr{grid-template-columns:64px minmax(0,1fr)}html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xri{width:64px;height:64px;grid-row:1/span 2}html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xrp{grid-column:2;display:flex;flex-wrap:wrap;gap:0 12px;justify-content:flex-start}}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] .tile .galrow>.line>em.pr>span,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] .xrp span{color:#B3340E!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] :is(.tile .galrow>.line>em.pr>b,.tile .galrow>.line>em.pr>i,.xrn,.xrt i,.xrp i,.xrp b:not(:only-child)){color:#5E5444!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] #view-rw{color:#2A2118}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] .xrt strong{color:#0F6B50}

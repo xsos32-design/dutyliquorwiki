@@ -110,7 +110,7 @@
   function darkGrad(g){ if(!/gradient/.test(g||'')) return false; var cs2=(g.match(/rgba?\([^)]+\)/g)||[]).map(parse), mx=0;
    for(var i=0;i<cs2.length;i++){ var c2=cs2[i]; if(c2[3]>0.05&&lum(c2)>0.08) return false; mx=Math.max(mx,c2[3]); } return mx>=0.5; }
   var darkUnder=(o.bg&&o.bg[3]>=0.5&&lum(o.bg)<0.1)||darkGrad(o.bi)||o.ps.some(function(q){return (q.bg&&q.bg[3]>0.4&&lum(q.bg)<0.1)||darkGrad(q.bi);});
-  o.photo=!!(o.bi&&/url\(/.test(o.bi)&&!/data:image\/svg/.test(o.bi)&&/no-repeat/.test(o.rep)&&!/^(SPAN|A|I|B|EM|STRONG|LABEL|BUTTON|SMALL|U|S)$/.test(el.tagName)&&!o.chrome&&darkUnder);
+  o.photo=el.hasAttribute('data-xwdark')||!!(o.bi&&/url\(/.test(o.bi)&&!/data:image\/svg/.test(o.bi)&&/no-repeat/.test(o.rep)&&!/^(SPAN|A|I|B|EM|STRONG|LABEL|BUTTON|SMALL|U|S)$/.test(el.tagName)&&!o.chrome&&darkUnder);
   var prev=O.get(el);
   if(!prev) ALL.push(el);
   else if(prev.photo!==o.photo||!same(prev.bg,o.bg)||prev.bi!==o.bi){   /* 底色變了：已處理過的子元素重算 */

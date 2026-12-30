@@ -226,3 +226,22 @@
  window.addEventListener('load',later); window.addEventListener('hashchange',later);
  try{new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});}catch(e){}
 })();
+/*r473bar 頂端列：素面、圖示放大、站名看得完整；頂端鈕縮成圓鈕，往上滑才出現 */
+(function(){var st=document.createElement('style');st.id='r473bar';st.textContent=[
+'html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar{background:#100E0B!important;background-image:none!important;border-bottom:1px solid rgba(201,164,92,.24)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;gap:2px!important}',
+'html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar:before,html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar:after{display:none!important}',
+'html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar>button{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:10px!important;color:#F3EAD7!important;height:44px!important;min-height:44px!important;text-shadow:none!important}',
+'html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar>button:before,html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar>button:after{display:none!important}',
+'html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar>button:active{background:rgba(201,164,92,.18)!important}',
+'html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar .xwsn{font:800 16.5px/1.3 "Noto Sans TC","Microsoft JhengHei",sans-serif!important;color:#F3EAD7!important;letter-spacing:0!important}',
+'html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar #xwthm svg{width:21px!important;height:21px!important;color:#F3EAD7!important}',
+'html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar #xwsb svg{width:21px!important;height:21px!important}',
+'html[data-xwmode=light] #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar{background:#FBF8F1!important;background-image:none!important;border-bottom-color:rgba(122,87,24,.28)!important}',
+'html[data-xwmode=light] #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar>button,html[data-xwmode=light] #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar .xwsn,html[data-xwmode=light] #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar #xwthm svg{color:#2A2118!important}html[data-xwmode=light] #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar .ic{background-color:#7A5718!important}',
+'@media(max-width:700px){html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar #xwback span,html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar #mb .xwmbt{display:none!important}html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar>button{padding:0 8px!important;min-width:40px!important;flex:0 0 auto!important;justify-content:center!important}html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar #xwsite{flex:1 1 auto!important;min-width:0!important;justify-content:flex-start!important;text-align:left!important}html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar #xwsb{font-size:0!important}html #xwbar#xwbar#xwbar#xwbar#xwbar#xwbar #mb .ic{width:20px!important;height:20px!important}}',
+'html body #pnwrap#pnwrap#pnwrap#pnwrap,html body #pnwrap#pnwrap#pnwrap button,html.xwdk:not(.xwnocard) body #ftop#ftop#ftop#ftop#ftop#ftop{background:#1A1611!important;background-image:none!important;text-shadow:none!important}html[data-xwmode=light] body #pnwrap#pnwrap#pnwrap#pnwrap,html[data-xwmode=light] body #pnwrap#pnwrap#pnwrap button,html[data-xwmode=light].xwdk:not(.xwnocard) body #ftop#ftop#ftop#ftop#ftop#ftop{background:#FBF8F1!important;color:#2A2118!important}',
+'html.xwdk.xwdk.xwnocard body #ftop#ftop#ftop#ftop#ftop#ftop{width:48px!important;min-width:0!important;height:48px!important;min-height:0!important;border-radius:50%!important;right:14px!important;padding:0!important;background:#C9A45C!important;background-image:none!important;border:0!important;color:#17120B!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important;transition:opacity .2s,transform .2s!important}',
+'html.xwdk.xwnocard body #ftop#ftop#ftop#ftop#ftop#ftop span{display:none!important}html.xwdk.xwnocard body #ftop#ftop#ftop#ftop#ftop#ftop svg{width:22px!important;height:22px!important;color:#17120B!important;stroke:#17120B!important;margin:0!important}',
+'html.xwdk.xwnocard:not(.xwup) body #ftop#ftop#ftop#ftop#ftop#ftop{opacity:0!important;pointer-events:none!important;transform:translateY(12px)!important}'
+].join('\n');(document.head||document.documentElement).appendChild(st);
+var y0=window.pageYOffset,R=document.documentElement;window.addEventListener('scroll',function(){var y=window.pageYOffset;if(Math.abs(y-y0)<12)return;R.classList.toggle('xwup',y<y0&&y>600);y0=y},{passive:true});})();

@@ -30,6 +30,7 @@
   {k:'why',on:function(){return !!$('#xwwhy.on');},close:function(){if(window.__xwWhyHide)window.__xwWhyHide();}},
   {k:'cine',on:function(){return !!$('.xc.xcfsm');},close:function(){if(window.__xwCineClose)window.__xwCineClose();}},
   {k:'calpv',on:function(){return shown('#cal-pv');},close:function(){clk('#cal-pv');}},
+  {k:'xwp',on:function(){return !!$('#xwp.on');},close:function(){if(window.__xwpClose)window.__xwpClose();}},
   {k:'search',on:function(){return !!$('#xws.on');},close:function(){clk('#xws .xwx');}}
  ];
  var BY={};LAY.forEach(function(L){BY[L.k]=L;});

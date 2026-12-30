@@ -1,0 +1,7 @@
+/* xwpick.js（r472 改4）推薦挑選：題目收成上面一排按鈕，點了才展開選項，下面直接是結果。選項與排序邏輯在頁面原本的程式，這支只管收合。 */
+(function(){'use strict';var S=[].slice.call(document.querySelectorAll('main>.step'));if(!S.length)return;var B=document.createElement('div');B.className='pkb';B.setAttribute('data-xwns','1');S[0].parentNode.insertBefore(B,S[0]);
+var I=S.map(function(s){var h=s.querySelector('h2'),n=h.textContent.replace(/^\s*\d+\s*/,'').replace(/（.*?）/g,'').trim(),b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded','false');s.classList.add('pkc');B.appendChild(b);var o={s:s,b:b,n:n,multi:/複選/.test(h.textContent),c:s.querySelector('.chips')};b.onclick=function(){show(s.classList.contains('on')?null:o)};
+ o.c.addEventListener('click',function(e){if(e.target.closest('.chip')&&!o.multi)setTimeout(function(){show(null);b.focus()},0)});new MutationObserver(function(){lab(o)}).observe(o.c,{childList:true});lab(o);return o});
+function show(o){I.forEach(function(x){var on=x===o;x.s.classList.toggle('on',on);x.b.setAttribute('aria-expanded',on)})}
+function lab(o){var a=[].filter.call(o.c.querySelectorAll('.chip'),function(x){return x.getAttribute('aria-pressed')==='true'}).map(function(x){return x.textContent.replace(/（.*?）/g,'')}).filter(function(x){return x!=='不限'&&x!=='全部'});o.b.innerHTML='<span></span><i aria-hidden="true"></i>';o.b.firstChild.textContent=a.length?a.slice(0,2).join('、')+(a.length>2?'…':''):o.n;o.b.classList.toggle('set',a.length>0);o.b.setAttribute('aria-label',o.n+'：'+(a.join('、')||'不限'))}
+})();

@@ -34,4 +34,42 @@ function draw(){var M=RW.m,I=RW.it.filter(function(x){return x.s==='w'}),C=st.m=
  S.querySelector('.xrl').innerHTML=L.map(function(x){var g=!x.g?'':/^https?:/.test(x.g)?x.g:(x.s==='c'?'/chocolatewiki/':W)+x.g,nw=J1&&x.s==='w'?x.new1:x.new,d=jw?'':deal(x);
   return '<a class="xrr" href="'+(x.i?(x.s==='c'?'/chocolatewiki/':W)+'#'+encodeURIComponent(x.i):W+'rewards.html')+'"><span class="xri">'+(g?'<img loading="lazy" alt="" src="'+E(g)+'">':'')+'</span><span class="xrt">'+(nw?'<em>新增</em>':'')+'<b>'+E(x.n)+'</b><i>'+E(x.b)+(x.code?'　'+E(x.code):'')+'</i><strong>'+E(x.r)+'</strong></span><span class="xrp">'+(x.p?'<b>'+nt(x.p)+'</b>':'<i>看現場標價</i>')+d+'</span></a>'}).join('')||'<p class="xrn">找不到符合的品項。</p>'}
 function hash(){if(location.hash==='#rewards')b.click()}addEventListener('hashchange',hash);hash();
+/* ── r485 新增／有改／取消：頁面最上面先看清單，每一項前面用整條色帶標出來、直接寫差在哪（1 月頁，資料讀頁面裡的 DATA，換月不用改） ── */
+(function(){var DT;try{DT=DATA}catch(e){return}if(!/jan\.html|feb\.html|mar\.html/.test(location.pathname))return;
+var MO=DT.month||(/feb/.test(location.pathname)?2:/mar/.test(location.pathname)?3:1),PM=MO===1?12:MO-1,LB={n:MO+' 月新增',c:MO+' 月有改',x:MO+' 月取消'};
+function dg(o){var t=o.tlabel||'';return o.tier==='FIX'?'促銷價 '+nt(o.sale):t.replace(/(\d)件/g,'$1 件 ').replace(/(\d)折/g,'$1 折').replace('/','、')||'沒有折扣'}
+function od(o){var t=o.a_tlabel||'';return o.a_tier==='FIX'?'促銷價 '+nt(o.a_sale):t.replace(/(\d)件/g,'$1 件 ').replace(/(\d)折/g,'$1 折').replace('/','、')||'沒有折扣'}
+function band(k,t){return '<b>'+LB[k]+'</b>'+(t?'<span>'+t+'</span>':'')}
+/* 最上面的清單 */
+function box(host,G,none){var tot=G.reduce(function(a,g){return a+g.L.length},0),s=D.createElement('section');s.className='xcb';s.setAttribute('aria-label','和 '+PM+' 月不一樣的地方');
+ s.innerHTML='<h2>和 '+PM+' 月差在哪</h2>'+(tot?'<div class="xcb-t">'+G.map(function(g,i){return '<button type="button" class="'+g.k+'" data-i="'+i+'" aria-expanded="false"'+(g.L.length?'':' disabled')+'><b>'+g.L.length+'</b>'+({n:'新增',c:'有改',x:'取消'})[g.k]+'</button>'}).join('')+'</div><div class="xcb-l"></div>':'')+(none?'<p>'+none+'</p>':'');
+ host.insertBefore(s,host.firstChild);var L=s.querySelector('.xcb-l');if(!L)return;
+ function show(i){var g=G[i];[].forEach.call(s.querySelectorAll('.xcb-t button'),function(b,n){b.setAttribute('aria-expanded',n===i)});L.className='xcb-l '+(g?g.k:'');L.innerHTML=g?g.L.map(function(x,n){return '<'+(x.go?'button type="button"':'div')+' class="xcr" data-n="'+n+'">'+(x.g?'<img loading="lazy" alt="" src="'+E(x.g)+'">':'')+'<span><b>'+E(x.t)+'</b><i>'+x.s+'</i></span></'+(x.go?'button':'div')+'>'}).join(''):''}
+ s.addEventListener('click',function(e){var b=e.target.closest('.xcb-t button');if(b){show(b.getAttribute('aria-expanded')==='true'?-1:+b.dataset.i);return}var r=e.target.closest('button.xcr');if(!r)return;var i=[].findIndex.call(s.querySelectorAll('.xcb-t button'),function(b){return b.getAttribute('aria-expanded')==='true'}),t=G[i].L[+r.dataset.n].go();if(!t)return;t.classList.remove('folded');var p=t.closest('.tile');if(p)p.classList.remove('folded');t.scrollIntoView({block:'center'});if(t.offsetHeight>innerHeight*.7)scrollTo(0,t.getBoundingClientRect().top+scrollY-120);t.classList.remove('xcf');void t.offsetWidth;t.classList.add('xcf')});
+ for(var i=0;i<G.length;i++)if(G[i].L.length){show(i);break}}
+var T=$('tiles');
+if(CH){var N={},C={};DT.new.forEach(function(o){N[o.code]=1});DT.tchg.concat(DT.pchg).forEach(function(o){C[o.code]=o});
+ function df(o){var a=od(o),b=dg(o),t=a!==b?PM+' 月 <s>'+a+'</s> → '+b:'';if(o.a_price&&o.a_price!==o.price)t+=(t?'；':'')+'原價 <s>'+nt(o.a_price)+'</s> → '+nt(o.price);return t}
+ var all=function(){try{if(state.onlyShot){var c=D.querySelector('#only-shot,#onlyshot,input[id*=shot]');if(c&&c.checked)c.click();else{state.onlyShot=false;renderSheet()}}if(state.tier!=='all'||state.q){state.tier='all';state.q='';var q=$('q-disc')||$('q');if(q)q.value='';renderSheet()}}catch(e){}var f=D.querySelector('.r379 button[data-f=""],#dfl button[data-f=""]');if(f&&!f.classList.contains('on'))f.click()},
+ find=function(c){return function(){var a=T.querySelector('a.wlk[href$="#c'+c+'"]');if(!a||a.offsetParent===null){all();a=T.querySelector('a.wlk[href$="#c'+c+'"]')}return a&&a.closest('li')}},
+ row=function(o,s){return {t:o.name,s:s,g:o.img,go:s===null?null:find(o.code)}};
+ box($('view-sheet'),[{k:'n',L:DT.new.map(function(o){return row(o,dg(o))})},{k:'c',L:DT.tchg.concat(DT.pchg).map(function(o){return row(o,df(o))})},{k:'x',L:DT.gone.map(function(o){return {t:o.name,s:E(o.brand)+'　'+PM+' 月 <s>'+dg(o)+'</s>'}})}]);
+ var mark=function(){[].forEach.call(T.querySelectorAll('li.galrow:not([data-xc])'),function(l){l.setAttribute('data-xc','1');var a=l.querySelector('a.wlk'),c=a&&(/#c(.+)$/.exec(a.href)||[])[1],k=N[c]?'n':C[c]?'c':'';if(!k)return;l.classList.add('xc-'+k);var d=D.createElement('div');d.className='xch '+k;d.innerHTML=band(k,k==='c'?df(C[c]):'');l.insertBefore(d,l.firstChild)})};
+ mark();new MutationObserver(mark).observe(T,{childList:true,subtree:true});return}
+/* 酒類 */
+var X=DT.diff||{},nw=[],ch=[];
+[].forEach.call(T.querySelectorAll('.tile'),function(t){var h=t.querySelector('.tile-h h3'),nm=h?h.textContent.replace(/^\s*\d+\s*/,'').replace(/複製.*$/,'').trim():'';[].forEach.call(t.querySelectorAll('li.galrow'),function(l){var g=l.querySelector('.tag.n')?'n':l.querySelector('.tag.c')?'c':'';if(!g)return;var a=l.querySelector('.line>span:not(.r15th)'),n=(a?a.textContent:'').replace('↗','').trim(),d=X.disc&&X.disc[stripBrand(n)]||{},im=l.querySelector('.gal img');
+ l.classList.add('xc-'+g);var b=D.createElement('div');b.className='xch '+g;b.innerHTML=band(g,g==='c'&&d.old?PM+' 月 <s>'+E(d.old)+'</s>':'');l.insertBefore(b,l.firstChild);(g==='n'?nw:ch).push({t:n,s:nm,g:im&&im.getAttribute('src'),go:function(){D.querySelectorAll('#view-sheet .gfl button[data-f=""],#view-sheet button[data-f=""]').forEach(function(x){x.click()});return l}})})});
+var dx=(DT.discExpired||[]).reduce(function(a,e){return /任6件/.test(e.act)?a:a.concat(e.items.map(function(i){return {t:i,s:PM+' 月 <s>'+E(e.act)+'</s>'}}))},[]),all0=DT.tiles.reduce(function(a,t){return a+t.items.length},0);
+box($('view-sheet'),[{k:'n',L:nw},{k:'c',L:ch},{k:'x',L:dx}],'其他 '+(all0-nw.length-ch.length)+' 項折扣都跟 '+PM+' 月一樣。');
+/* 滿額贈：逐條比門檻＋贈品 */
+function ex(L){var b='',s='';return L.map(function(l){var t=gTh(l.th);if(t[0]){b=t[0];s=t[1]}else if(t[1])s=t[1];return {th:[b,s].filter(Boolean).join(' ').replace('或送','送'),g:String(l.gift||'').replace(/^GWP[\s-]+/,'')}})}
+function cmp(o,n){var A=ex(o),B=ex(n),has=function(L,x){return L.some(function(y){return y.th===x.th&&y.g===x.g})},r=A.filter(function(x){return !has(B,x)}),a=B.filter(function(x){return !has(A,x)}),out=[];
+ a.forEach(function(x){var i=r.findIndex(function(y){return y.g===x.g});if(i>=0){out.push('門檻改了：'+E(x.g)+'　<s>'+E(r[i].th)+'</s> → '+E(x.th));r.splice(i,1)}else out.push('多了：'+E(x.th)+(x.th?'　':'')+E(x.g))});r.forEach(function(x){out.push('拿掉：<s>'+E(x.th)+(x.th?'　':'')+E(x.g)+'</s>')});return out}
+var GS=[].slice.call($('gifts').querySelectorAll('.tile.gift')),gn=[],gc=[];
+DT.gifts.forEach(function(b,i){if(!b.flag||!GS[i])return;var t=GS[i],k=b.flag==='新'?'n':'c',d=X.gift&&X.gift[b.name]||{old:[]},L=k==='n'?[]:cmp(d.old||[],b.lines);if(d.scope)L=L.concat(d.scope.map(E));if(k==='c'&&!L.length)L=['公告標「調整」，門檻和贈品都跟 '+PM+' 月一樣'];
+ t.classList.add('xc-'+k);var e=D.createElement('div');e.className='xch '+k;e.innerHTML='<b>'+LB[k]+'</b>'+(L.length?'<ul>'+L.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'');t.insertBefore(e,t.firstChild);
+ (k==='n'?gn:gc).push({t:b.name,s:k==='n'?ex(b.lines).map(function(x){return E(x.th+'　'+x.g)}).join('<br>'):L.join('<br>'),g:(t.querySelector('.gpi img')||{getAttribute:function(){return ''}}).getAttribute('src'),go:function(){var f=D.querySelector('#gfl button[data-f=""]');if(f)f.click();return t}})});
+box($('view-gift'),[{k:'n',L:gn},{k:'c',L:gc},{k:'x',L:(DT.giftExpired||[]).map(function(e){return {t:e.name,s:e.lines.length?ex(e.lines).map(function(x){return '<s>'+E((x.th+'　'+x.g).trim())+'</s>'}).join('<br>'):E(e.why||'')}})}]);
+})();
 })();

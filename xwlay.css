@@ -297,3 +297,60 @@ html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] #
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] #gifts :is(li .gw,a.gp,.tile-h h3),html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] .gsec{color:#2A2118!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] #gifts li:is(.isnew,.ischg) .gw::after{color:#0F6B50}
 @media print{html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts .gpl{display:none!important}}
+/* ── r485 新增／有改／取消 要一眼看到（綠＝新增、橘＝有改、紅＝取消） ── */
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb{margin:0 0 20px!important;padding:14px!important;border:1px solid rgba(201,164,92,.4)!important;border-radius:14px!important;background:rgba(255,255,255,.035)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb h2{margin:0 0 10px!important;font-size:20px!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb p{margin:10px 0 0!important;font-size:14px!important;color:#B9B0A0!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t button{display:block;min-height:64px;padding:8px 4px;border:3px solid transparent!important;border-radius:12px!important;font:700 15px/1.3 var(--l-s)!important;cursor:pointer;box-shadow:none!important;text-align:center}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t button b{display:block;font:800 26px/1.15 Inter,var(--l-s)!important;color:inherit!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t button.n:not(:disabled){background:#1C7A57!important;color:#fff!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t button.c:not(:disabled){background:#E3A233!important;color:#1B1306!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t button.x:not(:disabled){background:#A8382C!important;color:#fff!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t button:disabled{background:rgba(255,255,255,.07)!important;color:#A39A8B!important;border-color:transparent!important;cursor:default}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t button[aria-expanded=true]{outline:3px solid #F2EBDD!important;outline-offset:2px!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-l{margin-top:12px;max-height:420px;overflow:auto;scrollbar-width:thin}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcr{display:flex;width:100%;gap:12px;align-items:center;min-height:56px;padding:9px 2px!important;border:0!important;border-bottom:1px solid var(--l-line)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:inherit;text-align:left;cursor:pointer}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] div.xcr{cursor:default}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcr:last-child{border-bottom:0!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcr img{flex:none;width:48px;height:52px;object-fit:contain}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcr span{min-width:0;flex:1}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcr b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 16px/1.45 var(--l-s);color:var(--l-h)}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcr i{display:block;font:500 14.5px/1.55 var(--l-s);color:#CFC5B2}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] :is(.xcr,.xch) s{color:#F0A79D;text-decoration-thickness:1.5px}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xch{display:block!important;margin:0!important;padding:9px 14px!important;font:600 15px/1.55 var(--l-s)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xch>b{display:inline-block;margin-right:10px;padding:2px 11px;border-radius:6px;font:800 15px/1.55 var(--l-s);letter-spacing:.04em}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xch.n{background:rgba(46,160,115,.2)!important;color:#D9F3E7!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xch.c{background:rgba(227,162,51,.2)!important;color:#F8E8C8!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xch.n>b{background:#1C7A57;color:#fff}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xch.c>b{background:#E3A233;color:#1B1306}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xch ul{list-style:none;margin:7px 0 0!important;padding:0!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xch li{display:block!important;margin:0!important;padding:2px 0!important;border:0!important;background:none!important;font:600 15px/1.55 var(--l-s)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile li.xc-n,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts .tile.xc-n{box-shadow:inset 0 0 0 2px #2EA073!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile li.xc-c,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts .tile.xc-c{box-shadow:inset 0 0 0 2px #E3A233!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile li:is(.xc-n,.xc-c){border-radius:10px;margin:8px 6px!important;overflow:hidden}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] :is(li.xc-n,li.xc-c)>.line>.tag,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] :is(li.xc-n,li.xc-c)>.diff,html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts .tile:is(.xc-n,.xc-c) .tile-h h3>.tag{display:none!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcf{animation:xcf 1.6s ease-out 1}
+@keyframes xcf{0%,40%{outline:4px solid #F2EBDD;outline-offset:3px}100%{outline:4px solid transparent;outline-offset:3px}}
+@media (prefers-reduced-motion:reduce){html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcf{animation:none;outline:3px solid #F2EBDD}}
+/* 贈品那一行：新的整行上色、前面一塊實心字 */
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts li:is(.isnew,.ischg) .gw::after{content:none!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts .tile ol li:is(.isnew,.ischg){margin:3px 6px!important;padding:8px!important;border-radius:8px}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts .tile ol li.isnew{background:rgba(46,160,115,.2)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts .tile ol li.ischg{background:rgba(227,162,51,.2)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts li:is(.isnew,.ischg) .gw::before{content:"新增";display:inline-block;margin-right:8px;padding:1px 8px;border-radius:5px;background:#1C7A57;color:#fff;font:800 13px/1.6 var(--l-s);vertical-align:1px}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] #gifts li.ischg .gw::before{content:"有改";background:#E3A233;color:#1B1306}
+/* 沒有商品圖的品項：空格放在圖的位置，不要壓到品名 */
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>.r15th.none{grid-column:1!important;grid-row:1/span 3!important;width:72px!important;height:72px!important;margin:0!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>.r15th.none+span{grid-column:2!important;grid-row:1!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .tile .galrow>.line>.tag{grid-column:2!important;grid-row:2!important;justify-self:start!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] .xcb{background:#fff!important;border-color:rgba(122,87,24,.35)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] :is(.xcb p,.xcr i){color:#5E5444!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] .xcb-t button:disabled{background:#ECE7DE!important;color:#6B6252!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] .xcb-t button[aria-expanded=true]{outline-color:#2A2118!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] :is(.xcr,.xch) s{color:#A8382C}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] .xch.n{background:#DDF1E8!important;color:#0F4A35!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] .xch.c{background:#FBEBCB!important;color:#4F3506!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] #gifts .tile ol li.isnew{background:#DDF1E8!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo][data-xwmode=light] #gifts .tile ol li.ischg{background:#FBEBCB!important}
+@media print{html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb{display:none!important}}

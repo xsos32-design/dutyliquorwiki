@@ -63,13 +63,13 @@ var X=DT.diff||{},nw=[],ch=[];
 var dx=(DT.discExpired||[]).reduce(function(a,e){return /任6件/.test(e.act)?a:a.concat(e.items.map(function(i){return {t:i,s:PM+' 月 <s>'+E(e.act)+'</s>'}}))},[]),all0=DT.tiles.reduce(function(a,t){return a+t.items.length},0);
 box($('view-sheet'),[{k:'n',L:nw},{k:'c',L:ch},{k:'x',L:dx}],'其他 '+(all0-nw.length-ch.length)+' 項折扣都跟 '+PM+' 月一樣。');
 /* 滿額贈：逐條比門檻＋贈品 */
-function ex(L){var b='',s='';return L.map(function(l){var t=gTh(l.th);if(t[0]){b=t[0];s=t[1]}else if(t[1])s=t[1];return {th:[b,s].filter(Boolean).join(' ').replace('或送','送'),g:String(l.gift||'').replace(/^GWP[\s-]+/,'')}})}
+function ex(L){var b='',s='';return L.map(function(l){var t=gTh(l.th);if(t[0]){b=t[0];s=t[1]}else if(t[1])s=t[1];return {th:[b,s].filter(Boolean).join(' ').replace('或送','送'),g:window.gzG?gzG(l.gift):String(l.gift||'').replace(/^GWP[\s-]+/,'')}})}
 function cmp(o,n){var A=ex(o),B=ex(n),has=function(L,x){return L.some(function(y){return y.th===x.th&&y.g===x.g})},r=A.filter(function(x){return !has(B,x)}),a=B.filter(function(x){return !has(A,x)}),out=[];
  a.forEach(function(x){var i=r.findIndex(function(y){return y.g===x.g});if(i>=0){out.push('門檻改了：'+E(x.g)+'　<s>'+E(r[i].th)+'</s> → '+E(x.th));r.splice(i,1)}else out.push('多了：'+E(x.th)+(x.th?'　':'')+E(x.g))});r.forEach(function(x){out.push('拿掉：<s>'+E(x.th)+(x.th?'　':'')+E(x.g)+'</s>')});return out}
 var GS=[].slice.call($('gifts').querySelectorAll('.tile.gift')),gn=[],gc=[];
 DT.gifts.forEach(function(b,i){if(!b.flag||!GS[i])return;var t=GS[i],k=b.flag==='新'?'n':'c',d=X.gift&&X.gift[b.name]||{old:[]},L=k==='n'?[]:cmp(d.old||[],b.lines);if(d.scope)L=L.concat(d.scope.map(E));if(k==='c'&&!L.length)L=['公告標「調整」，門檻和贈品都跟 '+PM+' 月一樣'];
  t.classList.add('xc-'+k);var e=D.createElement('div');e.className='xch '+k;e.innerHTML='<b>'+LB[k]+'</b>'+(L.length?'<ul>'+L.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'');t.insertBefore(e,t.firstChild);
- (k==='n'?gn:gc).push({t:b.name,s:k==='n'?ex(b.lines).map(function(x){return E(x.th+'　'+x.g)}).join('<br>'):L.join('<br>'),g:(t.querySelector('.gpi img')||{getAttribute:function(){return ''}}).getAttribute('src'),go:function(){var f=D.querySelector('#gfl button[data-f=""]');if(f)f.click();return t}})});
-box($('view-gift'),[{k:'n',L:gn},{k:'c',L:gc},{k:'x',L:(DT.giftExpired||[]).map(function(e){return {t:e.name,s:e.lines.length?ex(e.lines).map(function(x){return '<s>'+E((x.th+'　'+x.g).trim())+'</s>'}).join('<br>'):E(e.why||'')}})}]);
+ (k==='n'?gn:gc).push({t:window.gzN?gzN(b.name):b.name,s:k==='n'?ex(b.lines).map(function(x){return E(x.th+'　'+x.g)}).join('<br>'):L.join('<br>'),g:(t.querySelector('.gpi img')||{getAttribute:function(){return ''}}).getAttribute('src'),go:function(){var f=D.querySelector('#gfl button[data-f=""]');if(f)f.click();return t}})});
+box($('view-gift'),[{k:'n',L:gn},{k:'c',L:gc},{k:'x',L:(DT.giftExpired||[]).map(function(e){return {t:window.gzN?gzN(e.name):e.name,s:e.lines.length?ex(e.lines).map(function(x){return '<s>'+E((x.th+'　'+x.g).trim())+'</s>'}).join('<br>'):E(e.why||'')}})}]);
 })();
 })();

@@ -233,7 +233,7 @@
   var ICO={wiki:'wiki',choc:'choc',cal:'cal',promo:'promo',card:'card',cpromo:'promo',ccard:'card',shelf:'shelf',cshelf:'shelf',kbw:'book',kbc:'book',wines:'book',rwall:'shelf',buzz:'buzz',memo:'memo',log:'log',chk:'log',owner:'layers'};
   /* 同一站的子頁（品牌、產區、選酒…）：上方名稱用頁名，選單仍標示所屬的站 */
   var SUBN=(function(p){ p=p.toLowerCase();
-   if(/brands\.html$/.test(p)) return '品牌故事'; if(/regions\.html$/.test(p)) return '產區與桶型';
+   if(/compare\.html$/.test(p)) return '比較百科'; if(/brands\.html$/.test(p)) return '品牌故事'; if(/regions\.html$/.test(p)) return '產區與桶型';
    if(/wines\.html$/.test(p)) return '葡萄酒產區'; if(/video\.html$/.test(p)) return '影片教室'; if(/why\.html$/.test(p)) return '為什麼百科'; if(/winekit\.html$/.test(p)) return '葡萄酒專區'; if(/types\.html$/.test(p)) return '酒類圖鑑'; if(/dutyliquorwiki\/pick\.html$/.test(p)) return '選酒推薦';
    if(/chocolatewiki\/pick\.html$/.test(p)) return '送禮推薦';
    if(/promotion\/oct\.html$/.test(p)) return '酒類 10 月比較卡'; if(/promotion\/card_oct\.html$/.test(p)) return '酒類 10 月折扣卡'; if(/chocolatepromo\/card_oct\.html$/.test(p)) return '巧克力 10 月折扣卡'; if(/chocolatepromo\/oct\.html$/.test(p)) return '巧克力 10 月比較卡';

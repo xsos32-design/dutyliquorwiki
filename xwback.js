@@ -101,7 +101,7 @@
  /* ---------- 頂端「‹ 返回」鈕 ---------- */
  function home(){var p=location.pathname,m=p.match(/^\/[^\/]+\//);return m?m[0]:'/';}
  function atHome(){var p=location.pathname;return p===home()||p===home()+'index.html';}
- function toast(t){var d=$('#xwbktoast');if(!d){d=D.createElement('div');d.id='xwbktoast';D.body.appendChild(d);}d.textContent=t;d.classList.add('on');clearTimeout(d._t);d._t=setTimeout(function(){d.classList.remove('on');},1600);}
+ function toast(t){var d=$('#xwbktoast');if(!d){d=D.createElement('div');d.id='xwbktoast';D.body.appendChild(d);}d.textContent=t;/*r498t*/d.classList.remove('on');void d.offsetWidth;d.classList.add('on');}
  function back(){
   var n=now();
   if(n.length&&!mine()){ /* 畫面不是從歷史開的：直接關最上層 */
@@ -127,7 +127,7 @@
   +'html[data-xwmode=light] #xwbar #xwtoc,html[data-xwmode=light] #xwbar #mb{background:rgba(255,255,255,.55)!important;color:#5A4318!important;border-color:rgba(150,112,44,.3)!important}'
   +'@media(max-width:420px){#xwbar #xwback span{display:none}#xwbar #xwback{min-width:28px;padding:0;margin-right:8px}}'
   +'#xwbar #xwsite{min-width:0;flex-shrink:1}#xwbar #xwsite>*{min-width:0}'
-  +'#xwbktoast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:2147483647;padding:8px 16px;border-radius:999px;background:#1B1914;border:1px solid rgba(201,164,92,.5);color:#E8CD8A;font:600 14px/1.4 sans-serif;opacity:0;pointer-events:none;transition:opacity .2s}#xwbktoast.on{opacity:1}'
+  +'#xwbktoast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:2147483647;padding:8px 16px;border-radius:999px;background:#1B1914;border:1px solid rgba(201,164,92,.5);color:#E8CD8A;font:600 14px/1.4 sans-serif;visibility:hidden;pointer-events:none}#xwbktoast.on{animation:xwbkt 1.7s steps(1) both}@keyframes xwbkt{0%,99%{visibility:visible}100%{visibility:hidden}}'
   +'@media print{#xwback{display:none!important}}';
  (D.head||D.documentElement).appendChild(st);
  function put(){var bar=D.getElementById('xwbar');if(!bar)return false;if(D.getElementById('xwback'))return true;

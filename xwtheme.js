@@ -159,7 +159,7 @@
    var lv=LV.get(el)||0; if(lv===1) nf=fs<12?fs*1.08:fs*1.05;   /* 第一次放不下：只放大一點點 */
    nf=Math.round(nf*2)/2; if(nf>fs+0.2&&!o.noscale&&lv<2) out['font-size']=nf+'px';
    if(o.fw<500&&fs<28&&lv<2) out['font-weight']='500';
-   if(o.op>=0.45&&o.op<0.95) out['opacity']='1';
+   if(o.op>=0.45&&o.op<0.95&&!(el.getAnimations&&el.getAnimations().length)) out['opacity']='1';
   }
   var pr={};
   o.ps.forEach(function(q){ var po={};

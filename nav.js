@@ -7,7 +7,7 @@
  if(window.__xwNavLoaded) return; window.__xwNavLoaded=true;
  /*xwerr*/try{if(!window.__xwErr){window.__xwErr=1;(function(){var K='xw_errlog';function add(m){try{var a=JSON.parse(localStorage.getItem(K)||'[]');a.push({t:Date.now(),p:location.pathname.replace(/^\/[^\/]*?$/,'')||'/',m:String(m).slice(0,300)});if(a.length>20)a=a.slice(-20);localStorage.setItem(K,JSON.stringify(a));}catch(e){}}window.__xwErrAdd=add;window.addEventListener('error',function(e){var t=e.target;if(t&&t!==window&&t.tagName){if(/^(SCRIPT|LINK)$/.test(t.tagName))add('\u8f09\u5165\u5931\u6557 '+t.tagName+' '+String(t.src||t.href).split('?')[0].split('/').slice(-2).join('/'));return;}add((e.message||'\u932f\u8aa4')+' @'+String(e.filename||'').split('?')[0].split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0));},true);window.addEventListener('unhandledrejection',function(e){var r=e.reason;add('promise '+(r&&(r.message||r.name)||r));});})();}}catch(e){}
  /*xwperf*/(function(){try{var st=document.createElement('style');st.id='xwperf';st.textContent='@media (hover:none),(pointer:coarse){*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}'+'#xwveil:not(.on){visibility:hidden!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#xwveil:not(.on) *{animation:none!important}';(document.head||document.documentElement).appendChild(st);}catch(e){}})();
- /*xwtheme*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwtheme.js?v=abef0863';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+ /*xwtheme*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwtheme.js?v=1c9f118d';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwwhy*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwwhy.js?v=fbdf30fd';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /*xwvid*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwvid.js?v=7ee76b30';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 /*xwslim*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwslim.js?v=4b3c471a';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
@@ -18,7 +18,7 @@
  /*xwlook*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwlook.js?v=3b7546e3';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwmemo*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwmemo.js?v=e3e84090';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
  /*xwbuzz*/(function(){try{if(!/\/(dutyliquorwiki|chocolatewiki)\/(index\.html)?$/.test(location.pathname))return;window.__xwBuzzV='41e71a73';var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwbuzz.js?v=49427ea7';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
- /*xwback*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwback.js?v=4731b901';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
+ /*xwback*/(function(){try{var s=document.createElement('script');s.src='https://xsos32-design.github.io/dutyliquorwiki/xwback.js?v=1c979fdc';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
 
  var N_W=863, N_C=326;   /* 商品數：build_search.py 每次重建搜尋資料時自動改寫 */
  var GROUPS=[
@@ -467,6 +467,10 @@
   o.addEventListener('click',function(e){ if(e.target===o) sclose(); });
   [].forEach.call(o.querySelectorAll('.xwseg button'),function(b){ b.addEventListener('click',function(){
    SCAT=b.getAttribute('data-c'); [].forEach.call(o.querySelectorAll('.xwseg button'),function(x){x.classList.toggle('on',x===b);}); srun(); }); });
+  /*r498fn*/function hjump(h){ /* 搜尋視窗自己佔的那一筆歷史，直接換成要去的地方：不用先退一步再往前 */
+  var s=history.state; if(!(s&&s.xwb&&s.p&&s.L&&s.L[s.L.length-1]==='search'))return false;
+  try{history.replaceState(null,'',location.pathname+location.search+h);}catch(e){return false;}
+  var ev;try{ev=new HashChangeEvent('hashchange');}catch(x){ev=document.createEvent('Event');ev.initEvent('hashchange',true,true);}window.dispatchEvent(ev);return true; }
   o.addEventListener('click',function(e){
    var ch=e.target.closest?e.target.closest('.xwchip'):null;
    if(ch){ e.preventDefault(); q.value=ch.getAttribute('data-q'); srun(); q.focus(); return; }
@@ -474,8 +478,8 @@
    remember(q.value);
    var id=a.getAttribute('data-id'), site=a.getAttribute('data-s');
    var here=(site==='w'&&CUR==='wiki')||(site==='c'&&CUR==='choc')||(site==='b'&&/^c:/.test(id)&&CUR==='choc');
-   if(here && window.__goCard){ e.preventDefault(); sclose(); /*r341go*/var cid=id.replace(/^c:/,''),dn=0;var go=function(){if(dn)return;dn=1;window.removeEventListener('popstate',onp);window.__goCard(cid);setTimeout(function(){var c=document.getElementById(cid);if(c&&c.offsetParent!==null&&window.__xwPin)window.__xwPin(c);},150);};var onp=function(){setTimeout(go,80);};window.addEventListener('popstate',onp);setTimeout(go,450); return; }
-   /*r345hash*/try{ var U=new URL(a.href); if(U.pathname===location.pathname && U.hash){ e.preventDefault(); sclose(); var hh=U.hash,dn2=0;var go2=function(){if(dn2)return;dn2=1;window.removeEventListener('popstate',onp2);if(location.hash===hh){try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(er){var ev=document.createEvent('Event');ev.initEvent('hashchange',true,true);window.dispatchEvent(ev);}var t=document.getElementById(decodeURIComponent(hh.slice(1)));if(t){if(t.tagName==='DETAILS'){t.hidden=false;t.open=true;}setTimeout(function(){t.scrollIntoView({block:'start'});},60);}}else{location.hash=hh;}setTimeout(function(){if(location.hash!==hh){location.hash=hh;return;}var t2=document.getElementById(decodeURIComponent(hh.slice(1)));if(t2){var r=t2.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)t2.scrollIntoView({block:'start'});}},600);};var onp2=function(){setTimeout(go2,80);};window.addEventListener('popstate',onp2);setTimeout(go2,450); } }catch(err){}
+   if(here && window.__goCard && document.getElementById(id.replace(/^c:/,''))){ e.preventDefault(); e.stopPropagation(); /*r498go*/var cid=id.replace(/^c:/,''); sclose(); if(!hjump('#'+cid))window.__goCard(cid); setTimeout(function(){var c=document.getElementById(cid);if(c&&c.offsetParent!==null&&window.__xwPin)window.__xwPin(c);},150); return; }
+   /*r345hash*/try{ var U=new URL(a.href); if(U.pathname===location.pathname && U.hash){ e.preventDefault(); e.stopPropagation(); sclose(); /*r498hash*/var hh=U.hash,dn2=0;var go2=function(){if(dn2)return;dn2=1;if(hjump(hh)||location.hash===hh){try{window.dispatchEvent(new HashChangeEvent('hashchange'));}catch(er){var ev=document.createEvent('Event');ev.initEvent('hashchange',true,true);window.dispatchEvent(ev);}var t=document.getElementById(decodeURIComponent(hh.slice(1)));if(t){if(t.tagName==='DETAILS'){t.hidden=false;t.open=true;}setTimeout(function(){t.scrollIntoView({block:'start'});},60);}}else{location.hash=hh;}setTimeout(function(){if(location.hash!==hh){location.hash=hh;return;}var t2=document.getElementById(decodeURIComponent(hh.slice(1)));if(t2){var r=t2.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)t2.scrollIntoView({block:'start'});}},600);};go2(); } }catch(err){}
   });
   return o;
  }
@@ -515,7 +519,7 @@
   H.textContent=n?('找到 '+n+' 筆'+(n>150?'，先列前 150 筆，再多打幾個字可以縮小範圍':'')+'。按 Enter 開第一筆。'):(cnt.all?'這個分類沒有結果，切到「全部」看看（共 '+cnt.all+' 筆）':'找不到，換個關鍵字試試（例如品牌英文名、品號或條碼）');
   R.innerHTML=out.map(function(x){
    var w=x.s==='w', c=x.s==='c';
-   var u=x.u||((w?'https://xsos32-design.github.io/dutyliquorwiki/#':'https://xsos32-design.github.io/chocolatewiki/#')+encodeURIComponent(x.i));
+   var u=(!w&&!c&&x.u)||((w?'https://xsos32-design.github.io/dutyliquorwiki/#':'https://xsos32-design.github.io/chocolatewiki/#')+encodeURIComponent(x.i));
    var gl={a:'card',b:(/^c:/.test(x.i)?'choc':'wiki'),r:'map',g:'page'}[x.s];
    var line2=(w||c)?[x.c,x.a,x.p?'NT$'+Number(x.p).toLocaleString():''].filter(Boolean).join('・'):[x.e,x.c].filter(Boolean).join('・');
    return '<a class="xwr t'+x.s+'" href="'+esc(u)+'" data-id="'+esc(x.i)+'" data-s="'+x.s+'">'

@@ -130,7 +130,7 @@
  function flipOf(el,o){ if(inPhoto(el)) return false; if(mode!==NATIVE) return true; return FORCE&&mode==='dark'&&!(o&&o.keep); }
  function inPhoto(el){ for(var p=el;p&&p.nodeType===1;p=p.parentElement){ var o=O.get(p); if(o&&o.photo) return true; } return false; }
  function compute(el){
-  var o=O.get(el); if(!o||!de.contains(el)) return;
+  var o=O.get(el); if(!o||!de.contains(el)) return; /*r511：自己有深淺兩套顏色的區塊不要再改*/if(el.closest('[data-xwself]')) return;
   var out={}, flip=flipOf(el,o);
   if(flip){
    if(o.bg&&o.bg[3]>0){ var nb=mapBg(o.bg,mode); if(!same(nb,o.bg)) out['background-color']=str(nb); }

@@ -1,5 +1,5 @@
 /* r56→r229：頁面先抓網路最新版（3 秒沒回應才用手機存的版本）；圖片字型快取跨版本保留 */
-const V = 'v2026-10-13-450b458923-r511';
+const V = 'v2026-10-13-450b458923-r512';
 const P = self.registration.scope + '|';
 const CORE = ['./', './index.html', './img/brand/hero.webp', './icon-192.png', './kb-lazy.json?v=d481c72517'];
 self.addEventListener('install', e => {
@@ -38,6 +38,15 @@ self.addEventListener('fetch', e => {
       if (res.ok) c.put(r, res.clone()).then(() => c.keys()).then(ks => ks.forEach(k => { const ku = new URL(k.url); if (ku.pathname === u.pathname && ku.search !== u.search) c.delete(k); })).catch(() => {});
       return res;
     }))));
+    return;
+  }
+  if (u.origin === scope.origin && /\.(js|json|css)$/.test(u.pathname) && !u.searchParams.get('v')) { /*r512fresh*/
+    e.respondWith(caches.open(P + 'rt').then(c => c.match(r).then(m => {
+      const net = fetch(new Request(r.url, {cache: 'no-cache', credentials: 'same-origin'})).then(res => { if (res.ok) c.put(r, res.clone()).catch(() => {}); return res; });
+      if (!m) return net;
+      e.waitUntil(net.catch(() => {}));
+      return Promise.race([net.catch(() => null), new Promise(ok => setTimeout(() => ok(null), 2500))]).then(res => (res && res.ok) ? res : m);
+    })));
     return;
   }
   const same = u.origin === scope.origin;

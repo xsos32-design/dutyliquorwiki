@@ -614,3 +614,14 @@ html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=winekit][data-xwmode=light]
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4):is([data-lp=why],[data-lp=brands]) .tools{box-shadow:none!important;border-bottom:0!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=memo] #out:has([data-a],#nx){display:flex!important;flex-direction:column}html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=memo] #out:has([data-a],#nx)>:is(.row,.stat){order:5}html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=memo] #out:has([data-a],#nx)>.stat{margin-top:14px!important}
 html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=video] .bar{margin:14px 0 20px!important}
+/* ── r507 漲還是降 ── */
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcm .xcb-t{grid-template-columns:repeat(2,minmax(0,1fr))}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t button.dn:not(:disabled){background:#1C7A57!important;color:#fff!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xcb-t button.up:not(:disabled){background:#A8382C!important;color:#fff!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xmv{display:block;font:500 15px/1.6 var(--l-s);font-variant-numeric:tabular-nums}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xmv b{display:inline-block!important;margin-right:8px;font:800 16px/1.5 var(--l-s)!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xmv.up b{color:#F2836F!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xmv.dn b{color:#5CCB95!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-xwmode=light][data-lp=promo] .xmv.up b{color:#B3261E!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-xwmode=light][data-lp=promo] .xmv.dn b{color:#11694A!important}
+html:not(#_l1):not(#_l2):not(#_l3):not(#_l4)[data-lp=promo] .xmvs{flex-basis:100%;width:100%;margin-top:4px}

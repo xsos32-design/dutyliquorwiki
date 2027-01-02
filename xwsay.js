@@ -24,7 +24,7 @@
  'html[data-xwmode=light] .xsay .on{background:rgba(201,164,92,.38)!important;border-color:#8A6420!important}';
  (document.head||document.documentElement).appendChild(st);
  function data(cb){if(D)return cb();if(wait)return wait.push(cb);wait=[cb];
-  fetch(B+'say.json?v=7f4344e8').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){D=j;var w=wait;wait=null;w.forEach(function(f){f();});}).catch(function(){wait=null;});}
+  fetch(B+'say.json?v=416a242b').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){D=j;var w=wait;wait=null;w.forEach(function(f){f();});}).catch(function(){wait=null;});}
  function url(k){return B+'say/'+D.t[k][0]+'.mp3';}
  /* <audio> 被瀏覽器或 App 擋住時，改用 WebAudio 播 */
  var ac=null,src=null,bad=0;
